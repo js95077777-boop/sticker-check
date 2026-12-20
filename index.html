@@ -482,7 +482,7 @@
             <span>경고 시 단축어 자동 실행 (미리 알림 추가)</span>
             <input id="autoShortcutCheck" type="checkbox">
           </label>
-          <input id="shortcutNameInput" type="text" placeholder="예: 보안스티커 경고" value="보안스티커 경고">
+          <input id="shortcutNameInput" type="text" placeholder="예: 보안스티커 결과" value="보안스티커 결과">
           <div class="hint">
             아이폰 단축어 앱에 위 이름과 동일한 단축어(동작: 미리 알림에 보안스티커 추가)를 만들어 두면 경고 시 자동으로 호출됩니다.
           </div>
@@ -493,7 +493,7 @@
             <span>정상 시 단축어 자동 실행 (알림 + 홈 복귀)</span>
             <input id="autoOkShortcutCheck" type="checkbox">
           </label>
-          <input id="okShortcutNameInput" type="text" placeholder="예: 보안스티커 정상" value="보안스티커 정상">
+          <input id="okShortcutNameInput" type="text" placeholder="예: 보안스티커 결과" value="보안스티커 결과">
           <div class="hint">
             정상 판정 시 위 단축어(동작: 알림 보기 → 홈 화면으로 이동)를 자동 실행해 Safari를 바로 닫고 알림만 띄웁니다.
           </div>
@@ -561,9 +561,9 @@
         const defaults = {
           threshold: 25,
           autoShortcut: false,
-          shortcutName: '보안스티커 경고',
+          shortcutName: '보안스티커 결과',
           autoOkShortcut: false,
-          okShortcutName: '보안스티커 정상'
+          okShortcutName: '보안스티커 결과'
         };
         let saved = {};
         try {
