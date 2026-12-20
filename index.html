@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>보안카메라 무음 확인</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #141b27;
+      --surface-2: #1c2536;
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #f3f6fc;
+      --muted: #94a3b8;
+      --accent: #3b82f6;
+      --ok: #10b981;
+      --ok-bg: rgba(16, 185, 129, 0.14);
+      --ok-border: rgba(16, 185, 129, 0.4);
+      --warn: #ef4444;
+      --warn-bg: rgba(239, 68, 68, 0.14);
+      --warn-border: rgba(239, 68, 68, 0.45);
+      --info: #f59e0b;
+      --info-bg: rgba(245, 158, 11, 0.14);
+      --info-border: rgba(245, 158, 11, 0.4);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Inter", system-ui, sans-serif;
+      background: radial-gradient(circle at 50% 0%, #162238 0%, var(--bg) 62%);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      padding: max(18px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom));
+    }
+
+    .app {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 2px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.35);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .status-card {
+      border-radius: 22px;
+      padding: 24px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      text-align: center;
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .status-card.ok {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+    }
+
+    .status-card.warn {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+    }
+
+    .status-card.info {
+      background: var(--info-bg);
+      border-color: var(--info-border);
+    }
+
+    .status-badge {
+      width: 60px;
+      height: 60px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 30px;
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    .spinner {
+      width: 30px;
+      height: 30px;
+      border: 3px solid rgba(255, 255, 255, 0.18);
+      border-top-color: #60a5fa;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .status-title {
+      margin: 0 0 6px;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .status-desc {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: #cbd5e1;
+    }
+
+    .timestamp {
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .cam-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 0.2s ease;
+    }
+
+    .cam-card.ok { border-color: var(--ok-border); }
+    .cam-card.warn { border-color: var(--warn-border); }
+
+    .cam-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .cam-state {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--muted);
+    }
+
+    .cam-state.ok { background: var(--ok-bg); color: #34d399; }
+    .cam-state.warn { background: var(--warn-bg); color: #f87171; }
+
+    .metric-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+    }
+
+    .metric-label {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .metric-val {
+      font-size: 22px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bar-track {
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: #60a5fa;
+      transition: width 0.35s ease, background 0.2s ease;
+    }
+
+    .bar-fill.ok { background: var(--ok); }
+    .bar-fill.warn { background: var(--warn); }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 14px 16px;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    button:active { transform: scale(0.98); }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-primary {
+      flex: 1;
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.3);
+    }
+
+    .btn-warn {
+      width: 100%;
+      background: var(--warn);
+      color: #fff;
+      display: none;
+    }
+
+    .btn-warn.visible { display: block; }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .panel-toggle {
+      width: 100%;
+      background: transparent;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      border-radius: 0;
+    }
+
+    .panel-body {
+      padding: 0 16px 16px;
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .panel-body.open {
+      display: flex;
+      padding-top: 14px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    .hint {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+    }
+
+    input[type="text"] {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+
+    input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+    }
+
+    .sim-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn-ghost {
+      background: var(--surface-2);
+      color: #cbd5e1;
+      border: 1px solid var(--border);
+      font-size: 13px;
+      padding: 10px 12px;
+    }
+
+    .hidden-media {
+      position: fixed;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+      top: -9999px;
+      left: -9999px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: max(20px, env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 20;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header>
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🛡️</div>
+        <div>
+          <h1>보안카메라 무음 확인</h1>
+          <div class="subtitle">전·후면 스티커 부착 여부 자동 검사</div>
+        </div>
+      </div>
+      <span class="pill">무음 모드</span>
+    </header>
+
+    <section id="statusCard" class="status-card" aria-live="polite">
+      <div id="statusBadge" class="status-badge">
+        <div class="spinner" aria-hidden="true"></div>
+      </div>
+      <h2 id="statusTitle" class="status-title">카메라 검사 준비 중...</h2>
+      <p id="statusDesc" class="status-desc">전면과 후면 렌즈 밝기를 소리 없이 확인합니다.</p>
+      <div id="timestamp" class="timestamp"></div>
+    </section>
+
+    <button id="shortcutBtn" type="button" class="btn-warn">
+      ⚠️ 미리 알림 단축어 바로 실행
+    </button>
+
+    <section class="grid" aria-label="카메라별 측정 결과">
+      <article id="frontCard" class="cam-card">
+        <div class="cam-header">
+          <span>전면 카메라</span>
+          <span id="frontState" class="cam-state">대기</span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-label">평균 밝기</span>
+          <span id="frontVal" class="metric-val">--</span>
+        </div>
+        <div class="bar-track">
+          <div id="frontBar" class="bar-fill"></div>
+        </div>
+      </article>
+
+      <article id="backCard" class="cam-card">
+        <div class="cam-header">
+          <span>후면 카메라</span>
+          <span id="backState" class="cam-state">대기</span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-label">평균 밝기</span>
+          <span id="backVal" class="metric-val">--</span>
+        </div>
+        <div class="bar-track">
+          <div id="backBar" class="bar-fill"></div>
+        </div>
+      </article>
+    </section>
+
+    <div class="actions">
+      <button id="recheckBtn" type="button" class="btn-primary">다시 무음 검사</button>
+    </div>
+
+    <section class="panel">
+      <button id="settingsToggle" type="button" class="panel-toggle" aria-expanded="false">
+        <span>⚙️ 기준값 · 단축어 연동 설정</span>
+        <span id="toggleArrow">▾</span>
+      </button>
+      <div id="settingsBody" class="panel-body">
+        <div class="field">
+          <div class="field-row">
+            <label for="thresholdSlider">스티커 정상 판정 최대 밝기</label>
+            <strong id="thresholdText">25 / 255</strong>
+          </div>
+          <input id="thresholdSlider" type="range" min="5" max="70" step="1" value="25">
+          <div class="hint">
+            측정된 평균 밝기가 이 값 이하일 때 스티커가 정상 부착된 것으로 판정합니다. 반투명 스티커라면 값을 조금 높여 보세요.
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-row" for="autoShortcutCheck">
+            <span>경고 시 단축어 자동 실행 (미리 알림 추가)</span>
+            <input id="autoShortcutCheck" type="checkbox">
+          </label>
+          <input id="shortcutNameInput" type="text" placeholder="예: 보안스티커 경고" value="보안스티커 경고">
+          <div class="hint">
+            아이폰 단축어 앱에 위 이름과 동일한 단축어(동작: 미리 알림에 보안스티커 추가)를 만들어 두면 경고 시 자동으로 호출됩니다.
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-row">
+            <span>화면 미리보기 테스트</span>
+          </div>
+          <div class="sim-row">
+            <button id="simOkBtn" type="button" class="btn-ghost">✅ 정상 상태 미리보기</button>
+            <button id="simWarnBtn" type="button" class="btn-ghost">⚠️ 경고 상태 미리보기</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <video id="video" class="hidden-media" playsinline muted autoplay></video>
+  <canvas id="canvas" class="hidden-media" width="64" height="64"></canvas>
+  <div id="toast" class="toast" role="status"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'silent_sticker_checker_v1';
+
+      const els = {
+        statusCard: document.getElementById('statusCard'),
+        statusBadge: document.getElementById('statusBadge'),
+        statusTitle: document.getElementById('statusTitle'),
+        statusDesc: document.getElementById('statusDesc'),
+        timestamp: document.getElementById('timestamp'),
+        shortcutBtn: document.getElementById('shortcutBtn'),
+        frontCard: document.getElementById('frontCard'),
+        frontState: document.getElementById('frontState'),
+        frontVal: document.getElementById('frontVal'),
+        frontBar: document.getElementById('frontBar'),
+        backCard: document.getElementById('backCard'),
+        backState: document.getElementById('backState'),
+        backVal: document.getElementById('backVal'),
+        backBar: document.getElementById('backBar'),
+        recheckBtn: document.getElementById('recheckBtn'),
+        settingsToggle: document.getElementById('settingsToggle'),
+        settingsBody: document.getElementById('settingsBody'),
+        toggleArrow: document.getElementById('toggleArrow'),
+        thresholdSlider: document.getElementById('thresholdSlider'),
+        thresholdText: document.getElementById('thresholdText'),
+        autoShortcutCheck: document.getElementById('autoShortcutCheck'),
+        shortcutNameInput: document.getElementById('shortcutNameInput'),
+        simOkBtn: document.getElementById('simOkBtn'),
+        simWarnBtn: document.getElementById('simWarnBtn'),
+        video: document.getElementById('video'),
+        canvas: document.getElementById('canvas'),
+        toast: document.getElementById('toast')
+      };
+
+      const ctx = els.canvas.getContext('2d', { willReadFrequently: true });
+      let isRunning = false;
+      let lastReportText = '';
+      let toastTimer = null;
+
+      function loadSettings() {
+        const defaults = {
+          threshold: 25,
+          autoShortcut: false,
+          shortcutName: '보안스티커 경고'
+        };
+        let saved = {};
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) saved = JSON.parse(raw);
+        } catch (e) {
+          saved = {};
+        }
+
+        const params = new URLSearchParams(window.location.search);
+        const merged = {
+          threshold: Number(params.get('threshold')) || saved.threshold || defaults.threshold,
+          autoShortcut: params.has('auto')
+            ? params.get('auto') === '1'
+            : (typeof saved.autoShortcut === 'boolean' ? saved.autoShortcut : defaults.autoShortcut),
+          shortcutName: params.get('shortcut') || saved.shortcutName || defaults.shortcutName
+        };
+
+        merged.threshold = Math.min(70, Math.max(5, Math.round(merged.threshold)));
+        return merged;
+      }
+
+      const settings = loadSettings();
+
+      function saveSettings() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
+        } catch (e) {
+          // Ignore storage restrictions
+        }
+      }
+
+      function syncSettingsUI() {
+        els.thresholdSlider.value = String(settings.threshold);
+        els.thresholdText.textContent = settings.threshold + ' / 255';
+        els.autoShortcutCheck.checked = settings.autoShortcut;
+        els.shortcutNameInput.value = settings.shortcutName;
+      }
+
+      function showToast(msg) {
+        els.toast.textContent = msg;
+        els.toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          els.toast.classList.remove('show');
+        }, 2400);
+      }
+
+      function formatNow() {
+        const now = new Date();
+        return now.toLocaleTimeString('ko-KR', {
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit'
+        });
+      }
+
+      function setOverallStatus(type, badgeHtml, title, desc) {
+        els.statusCard.className = 'status-card' + (type ? ' ' + type : '');
+        els.statusBadge.innerHTML = badgeHtml;
+        els.statusTitle.textContent = title;
+        els.statusDesc.textContent = desc;
+        els.timestamp.textContent = '확인 시각: ' + formatNow();
+      }
+
+      function updateCamCard(side, value, threshold, errorText) {
+        const card = side === 'front' ? els.frontCard : els.backCard;
+        const stateEl = side === 'front' ? els.frontState : els.backState;
+        const valEl = side === 'front' ? els.frontVal : els.backVal;
+        const barEl = side === 'front' ? els.frontBar : els.backBar;
+
+        if (errorText) {
+          card.className = 'cam-card';
+          stateEl.className = 'cam-state';
+          stateEl.textContent = '확인 불가';
+          valEl.textContent = '--';
+          barEl.className = 'bar-fill';
+          barEl.style.width = '0%';
+          return;
+        }
+
+        if (value === null) {
+          card.className = 'cam-card';
+          stateEl.className = 'cam-state';
+          stateEl.textContent = '측정 중';
+          valEl.textContent = '...';
+          barEl.className = 'bar-fill';
+          barEl.style.width = '20%';
+          return;
+        }
+
+        const isCovered = value <= threshold;
+        const pct = Math.min(100, Math.max(4, Math.round((value / 255) * 100)));
+        card.className = 'cam-card ' + (isCovered ? 'ok' : 'warn');
+        stateEl.className = 'cam-state ' + (isCovered ? 'ok' : 'warn');
+        stateEl.textContent = isCovered ? '부착됨' : '미부착 의심';
+        valEl.textContent = value.toFixed(1);
+        barEl.className = 'bar-fill ' + (isCovered ? 'ok' : 'warn');
+        barEl.style.width = pct + '%';
+      }
+
+      function sleep(ms) {
+        return new Promise((resolve) => setTimeout(resolve, ms));
+      }
+
+      async function stopStream(stream) {
+        if (!stream) return;
+        stream.getTracks().forEach((track) => {
+          try { track.stop(); } catch (e) {}
+        });
+        els.video.srcObject = null;
+      }
+
+      async function openCameraStream(facingMode) {
+        try {
+          return await navigator.mediaDevices.getUserMedia({
+            video: {
+              facingMode: { exact: facingMode },
+              width: { ideal: 320 },
+              height: { ideal: 240 }
+            },
+            audio: false
+          });
+        } catch (err) {
+          if (err && (err.name === 'OverconstrainedError' || err.name === 'NotFoundError')) {
+            return await navigator.mediaDevices.getUserMedia({
+              video: {
+                facingMode: facingMode,
+                width: { ideal: 320 },
+                height: { ideal: 240 }
+              },
+              audio: false
+            });
+          }
+          throw err;
+        }
+      }
+
+      async function measureCameraBrightness(facingMode) {
+        let stream = null;
+        try {
+          stream = await openCameraStream(facingMode);
+          els.video.srcObject = stream;
+
+          await new Promise((resolve, reject) => {
+            const timer = setTimeout(() => resolve(), 1800);
+            els.video.onloadeddata = () => {
+              clearTimeout(timer);
+              resolve();
+            };
+            els.video.onerror = (e) => {
+              clearTimeout(timer);
+              reject(e);
+            };
+            els.video.play().catch(() => {});
+          });
+
+          // Wait briefly for iOS auto-exposure to settle
+          await sleep(420);
+
+          const w = els.canvas.width;
+          const h = els.canvas.height;
+          ctx.drawImage(els.video, 0, 0, w, h);
+          const data = ctx.getImageData(0, 0, w, h).data;
+
+          let totalLuma = 0;
+          const pixelCount = data.length / 4;
+          for (let i = 0; i < data.length; i += 4) {
+            totalLuma += 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
+          }
+          return totalLuma / pixelCount;
+        } finally {
+          await stopStream(stream);
+        }
+      }
+
+      function triggerWarningShortcut(summaryText) {
+        const name = (settings.shortcutName || '').trim();
+        if (!name) {
+          showToast('단축어 이름을 설정해 주세요.');
+          return;
+        }
+        const url =
+          'shortcuts://run-shortcut?name=' +
+          encodeURIComponent(name) +
+          '&input=text&text=' +
+          encodeURIComponent(summaryText);
+        window.location.href = url;
+      }
+
+      function evaluateResults(frontVal, backVal, isSimulation) {
+        const t = settings.threshold;
+        const frontOk = frontVal !== null && frontVal <= t;
+        const backOk = backVal !== null && backVal <= t;
+
+        updateCamCard('front', frontVal, t);
+        updateCamCard('back', backVal, t);
+
+        if (frontOk && backOk) {
+          els.shortcutBtn.classList.remove('visible');
+          setOverallStatus(
+            'ok',
+            '✅',
+            '전·후면 카메라 스티커 정상',
+            (isSimulation ? '[미리보기] ' : '') +
+              '양쪽 렌즈 모두 기준 밝기(' + t + ') 이하로 가려져 있습니다.'
+          );
+          return;
+        }
+
+        const missing = [];
+        if (!frontOk) missing.push('전면');
+        if (!backOk) missing.push('후면');
+        lastReportText = missing.join('·') + ' 카메라 스티커 확인 필요 (전면 ' +
+          frontVal.toFixed(1) + ', 후면 ' + backVal.toFixed(1) + ')';
+
+        els.shortcutBtn.classList.add('visible');
+        setOverallStatus(
+          'warn',
+          '⚠️',
+          missing.join('·') + ' 스티커 확인 필요!',
+          (isSimulation ? '[미리보기] ' : '') +
+            '기준 밝기(' + t + ')를 초과했습니다. 보안 스티커가 떨어졌는지 확인하세요.'
+        );
+
+        if (!isSimulation && settings.autoShortcut && settings.shortcutName.trim()) {
+          setTimeout(() => {
+            triggerWarningShortcut(lastReportText);
+          }, 700);
+        }
+      }
+
+      async function runCheck() {
+        if (isRunning) return;
+        isRunning = true;
+        els.recheckBtn.disabled = true;
+        els.shortcutBtn.classList.remove('visible');
+
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          updateCamCard('front', null, settings.threshold, '미지원');
+          updateCamCard('back', null, settings.threshold, '미지원');
+          setOverallStatus(
+            'info',
+            'ℹ️',
+            'HTTPS(Safari) 환경이 필요합니다',
+            '이 파일을 GitHub Pages 등 HTTPS 주소로 올려 아이폰 Safari에서 열면 전면·후면 무음 검사가 자동 실행됩니다.'
+          );
+          els.recheckBtn.disabled = false;
+          isRunning = false;
+          return;
+        }
+
+        setOverallStatus(
+          '',
+          '<div class="spinner" aria-hidden="true"></div>',
+          '전면 카메라 확인 중...',
+          '셔터음 없이 렌즈 밝기를 측정하고 있습니다.'
+        );
+        updateCamCard('front', null, settings.threshold);
+        updateCamCard('back', null, settings.threshold, '대기');
+
+        let frontVal = null;
+        let backVal = null;
+
+        try {
+          frontVal = await measureCameraBrightness('user');
+          updateCamCard('front', frontVal, settings.threshold);
+
+          await sleep(180);
+
+          setOverallStatus(
+            '',
+            '<div class="spinner" aria-hidden="true"></div>',
+            '후면 카메라 확인 중...',
+            '전면 측정 완료(' + frontVal.toFixed(1) + '). 후면으로 전환합니다.'
+          );
+          updateCamCard('back', null, settings.threshold);
+
+          backVal = await measureCameraBrightness('environment');
+          evaluateResults(frontVal, backVal, false);
+        } catch (err) {
+          const name = err && err.name ? err.name : '';
+          let msg = '카메라에 접근할 수 없습니다. Safari 주소창 왼쪽 메뉴 → 웹사이트 설정 → 카메라를 [허용]으로 변경한 뒤 다시 시도하세요.';
+          if (name === 'NotAllowedError' || name === 'PermissionDeniedError') {
+            msg = '카메라 권한이 거부되었습니다. Safari 웹사이트 설정에서 카메라를 [허용]으로 바꿔 주세요.';
+          } else if (name === 'NotFoundError') {
+            msg = '사용 가능한 카메라를 찾지 못했습니다. 아이폰 Safari에서 열면 전·후면 모두 정상 측정됩니다.';
+          }
+          if (frontVal === null) updateCamCard('front', null, settings.threshold, '오류');
+          if (backVal === null) updateCamCard('back', null, settings.threshold, '오류');
+          setOverallStatus('info', '🔒', '카메라 접근 필요', msg);
+        } finally {
+          els.recheckBtn.disabled = false;
+          isRunning = false;
+        }
+      }
+
+      els.recheckBtn.addEventListener('click', runCheck);
+
+      els.shortcutBtn.addEventListener('click', () => {
+        triggerWarningShortcut(lastReportText || '보안스티커 확인 필요');
+      });
+
+      els.settingsToggle.addEventListener('click', () => {
+        const isOpen = els.settingsBody.classList.toggle('open');
+        els.settingsToggle.setAttribute('aria-expanded', String(isOpen));
+        els.toggleArrow.textContent = isOpen ? '▴' : '▾';
+      });
+
+      els.thresholdSlider.addEventListener('input', (e) => {
+        settings.threshold = Number(e.target.value);
+        els.thresholdText.textContent = settings.threshold + ' / 255';
+        saveSettings();
+      });
+
+      els.autoShortcutCheck.addEventListener('change', (e) => {
+        settings.autoShortcut = e.target.checked;
+        saveSettings();
+        showToast(settings.autoShortcut ? '경고 시 단축어 자동 실행 켬' : '자동 실행 끔');
+      });
+
+      els.shortcutNameInput.addEventListener('input', (e) => {
+        settings.shortcutName = e.target.value;
+        saveSettings();
+      });
+
+      els.simOkBtn.addEventListener('click', () => {
+        evaluateResults(3.4, 2.8, true);
+      });
+
+      els.simWarnBtn.addEventListener('click', () => {
+        evaluateResults(4.1, 118.6, true);
+      });
+
+      syncSettingsUI();
+      window.addEventListener('load', () => {
+        runCheck();
+      });
+    })();
+  </script>
+</body>
+</html>
