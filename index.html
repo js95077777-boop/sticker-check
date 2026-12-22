@@ -1384,7 +1384,7 @@
         <span class="quick-strip-label">판정 방식</span>
         <div class="pill-group" role="radiogroup" aria-label="판정 방식 선택">
           <button type="button" class="pill-btn" data-preset="hybrid">정밀 종합</button>
-          <button type="button" class="pill-btn" data-preset="translucent">반투명·컬러</button>
+          <button type="button" class="pill-btn" data-preset="strictDark">완전 차광</button>
           <button type="button" class="pill-btn" data-preset="jpegOnly">기존 JPEG</button>
         </div>
       </div>
@@ -1450,12 +1450,12 @@
 
         <div class="field">
           <div class="field-row">
-            <label for="thresholdSlider">차광 최대 밝기 기준</label>
+            <label for="thresholdSlider">완전 차광 밝기 기준 (완전 차광 모드용)</label>
             <span id="thresholdText" class="field-val">25 / 255</span>
           </div>
           <input id="thresholdSlider" type="range" min="5" max="90" step="1" value="25">
           <div class="hint">
-            정밀 종합 모드에서 이 값 이하이고 JPEG·윤곽선·들뜸이 기준 이내일 때 정상으로 판정합니다.
+            <strong>정밀 종합</strong>은 빛이 투과돼 밝기가 높아도 JPEG·윤곽선이 차단되면 정상으로 판정합니다. 이 기준은 <strong>완전 차광</strong> 모드에서만 엄격하게 적용됩니다.
           </div>
         </div>
 
@@ -1593,11 +1593,11 @@
       const AUTO_COOLDOWN_MS = 180000; // 위치 자동화 GPS 튐 중복 호출 방지 (3분)
 
       const DEFAULTS = {
-        preset: 'hybrid',          // hybrid | translucent | jpegOnly
+        preset: 'hybrid',          // hybrid | strictDark | jpegOnly
         jpegLimitKB: 4.0,          // 기존 단축어 100px JPEG 파일 크기 상한 (KB)
-        threshold: 25,             // 차광 기준 밝기 (0~255)
+        threshold: 25,             // 완전 차광 모드용 밝기 기준 (0~255)
         edgeLimit: 4.5,            // 초점/윤곽선 상한
-        spreadLimit: 24,           // 4분면 가장자리 들뜸 편차 상한
+        spreadLimit: 32,           // 4분면 가장자리 들뜸 편차 상한
         allLenses: false,          // 감지된 모든 물리 렌즈 순차 검사 여부
         privacy: 'blur',           // blur | hidden | warnOnly
         autoShortcut: false,       // 경고 시 단축어 자동 실행
@@ -1608,8 +1608,8 @@
       };
 
       const PRESET_PROFILES = {
-        hybrid: { label: '정밀 종합', jpegLimitKB: 4.0, threshold: 25, edgeLimit: 4.5, spreadLimit: 24 },
-        translucent: { label: '반투명·컬러', jpegLimitKB: 4.2, threshold: 165, edgeLimit: 3.6, spreadLimit: 28 },
+        hybrid: { label: '정밀 종합', jpegLimitKB: 4.0, threshold: 25, edgeLimit: 4.5, spreadLimit: 32 },
+        strictDark: { label: '완전 차광', jpegLimitKB: 4.0, threshold: 25, edgeLimit: 4.5, spreadLimit: 24 },
         jpegOnly: { label: '기존 JPEG', jpegLimitKB: 4.0, threshold: 255, edgeLimit: 99, spreadLimit: 255 }
       };
 
@@ -1748,8 +1748,9 @@
         const formatParam = params.get('format');
 
         const normalizePreset = (p) => {
-          if (p === 'hybrid' || p === 'translucent' || p === 'jpegOnly') return p;
-          if (p === 'opaque' || p === 'custom') return 'hybrid';
+          if (p === 'hybrid' || p === 'strictDark' || p === 'jpegOnly') return p;
+          if (p === 'translucent' || p === 'custom') return 'hybrid';
+          if (p === 'opaque') return 'strictDark';
           return null;
         };
         const preset = normalizePreset(presetParam) || normalizePreset(saved.preset) || DEFAULTS.preset;
@@ -1811,24 +1812,25 @@
             motionMax: 99
           };
         }
-        if (settings.preset === 'translucent') {
+        if (settings.preset === 'strictDark') {
           return {
-            mode: 'translucent',
-            jpegMax: Math.max(settings.jpegLimitKB, 4.2),
-            lumaMax: 165,
-            edgeMax: Math.min(settings.edgeLimit, 4.0),
-            spreadMax: 28,
-            stdMax: 14,
-            motionMax: 4.0
+            mode: 'strictDark',
+            jpegMax: settings.jpegLimitKB,
+            lumaMax: settings.threshold,
+            edgeMax: settings.edgeLimit,
+            spreadMax: 24,
+            stdMax: 18,
+            motionMax: 4.5
           };
         }
+        // 정밀 종합(기본): 빛 투과 스티커도 정상 인정 — JPEG 압축 크기 + 윤곽선(초점) + 들뜸 중심 판정
         return {
           mode: 'hybrid',
           jpegMax: settings.jpegLimitKB,
-          lumaMax: settings.threshold,
+          lumaMax: 235,
           edgeMax: settings.edgeLimit,
-          spreadMax: settings.spreadLimit,
-          stdMax: 18,
+          spreadMax: Math.max(settings.spreadLimit, 32),
+          stdMax: 22,
           motionMax: 4.5
         };
       }
@@ -2189,6 +2191,7 @@
       function classifyLens(m) {
         const c = getActiveCriteria();
         const jpeg = typeof m.jpegKB === 'number' ? m.jpegKB : 0;
+        const spread = typeof m.quadSpread === 'number' ? m.quadSpread : 0;
 
         // 1) 기존 단축어 호환 모드 (100px JPEG 파일 크기 단독 판정)
         if (c.mode === 'jpegOnly') {
@@ -2208,64 +2211,67 @@
           };
         }
 
-        // 2) 반투명·컬러 스티커 모드 (빛 투과 허용, JPEG·윤곽선·균일도 중심)
-        if (c.mode === 'translucent') {
-          if (jpeg > c.jpegMax || m.edge > c.edgeMax || m.std > c.stdMax || m.luma > c.lumaMax) {
+        // 2) 완전 차광 엄격 모드 (불투명 검정 스티커 + 밝기 상한 강제)
+        if (c.mode === 'strictDark') {
+          if (jpeg > c.jpegMax || m.luma > c.lumaMax) {
+            if (jpeg <= c.jpegMax && m.edge <= c.edgeMax && m.luma <= 210) {
+              return {
+                level: 'warn',
+                code: 'BRIGHT_FLAT',
+                badge: '빛 투과·확인',
+                note: 'JPEG(' + jpeg.toFixed(1) + ' KB)·윤곽선(' + m.edge.toFixed(1) + ')은 낮지만 밝기(' + m.luma.toFixed(0) + ')가 높습니다. 빛이 비치는 스티커라면 [정밀 종합]을 선택하세요.'
+              };
+            }
             return {
               level: 'warn',
               code: 'OPEN',
               badge: '미부착 경고',
-              note: jpeg > c.jpegMax
-                ? 'JPEG 크기(' + jpeg.toFixed(1) + ' KB)와 윤곽선이 높아 스티커 미부착으로 판정했습니다.'
-                : '렌즈에 선명한 윤곽선(' + m.edge.toFixed(1) + ')이나 외부 빛이 감지되었습니다.'
+              note: '밝기(' + m.luma.toFixed(1) + ') 또는 JPEG(' + jpeg.toFixed(1) + ' KB)가 차광 기준을 초과했습니다.'
             };
           }
-          if (m.quadSpread > c.spreadMax) {
+          if (m.edge > c.edgeMax || m.motion > c.motionMax) {
+            return {
+              level: 'caution',
+              code: 'DARK_OPEN',
+              badge: '어두움 주의',
+              note: '화면은 어둡지만 윤곽선(' + m.edge.toFixed(1) + ')이 감지됩니다. 어두운 곳에서 미부착 상태일 수 있습니다.'
+            };
+          }
+          if (spread > c.spreadMax) {
             return {
               level: 'caution',
               code: 'PEEL',
               badge: '들뜸 의심',
-              note: '가장자리 밝기 편차(' + m.quadSpread.toFixed(0) + ')가 큽니다. 스티커 테두리가 들떴는지 확인하세요.'
+              note: '가장자리 들뜸 편차(' + spread.toFixed(0) + ')가 큽니다. 스티커 테두리를 눌러 확인하세요.'
             };
           }
           return {
             level: 'ok',
-            code: 'OK_DIFFUSE',
+            code: 'OK',
             badge: '부착됨',
-            note: m.luma > 35
-              ? '빛 투과는 있으나 JPEG(' + jpeg.toFixed(1) + ' KB)·윤곽선이 차단되어 정상 부착입니다.'
-              : 'JPEG(' + jpeg.toFixed(1) + ' KB)와 광학 지표 모두 안정적으로 차단되었습니다.'
+            note: 'JPEG ' + jpeg.toFixed(1) + ' KB · 윤곽선 ' + m.edge.toFixed(1) + ' · 들뜸 ' + spread.toFixed(0) + ' (완전 차광 정상)'
           };
         }
 
-        // 3) 정밀 종합 모드 (기존 단축어 JPEG 크기 + 밝기 + 윤곽선 + 들뜸 4중 검증)
-        if (m.luma > c.lumaMax) {
-          if (jpeg <= c.jpegMax && m.edge < 2.2 && m.std < 9 && m.luma < 140) {
-            return {
-              level: 'warn',
-              code: 'BRIGHT_FLAT',
-              badge: '빛 투과·확인',
-              note: '밝기(' + m.luma.toFixed(1) + ')는 높지만 JPEG(' + jpeg.toFixed(1) + ' KB)가 낮습니다. 반투명 스티커라면 [반투명·컬러]를 선택하세요.'
-            };
-          }
+        // 3) 정밀 종합 모드 (기본 권장): JPEG 압축 크기 + 윤곽선(초점 차단) 우선, 빛 투과 스티커도 정상 인정!
+        if (jpeg > c.jpegMax) {
           return {
             level: 'warn',
             code: 'OPEN',
             badge: '미부착 경고',
-            note: '밝기(' + m.luma.toFixed(1) + ')·JPEG(' + jpeg.toFixed(1) + ' KB)가 보안 기준을 초과했습니다.'
+            note: 'JPEG 크기(' + jpeg.toFixed(1) + ' KB)가 기준(' + c.jpegMax.toFixed(1) + ' KB)을 초과했습니다. 스티커가 떨어졌는지 확인하세요.'
           };
         }
 
-        if (jpeg > c.jpegMax) {
-          return {
-            level: 'warn',
-            code: 'OPEN_JPEG',
-            badge: '미부착 경고',
-            note: '화면은 어둡지만 JPEG 크기(' + jpeg.toFixed(1) + ' KB)가 기준(' + c.jpegMax.toFixed(1) + ' KB)을 넘어 미부착이 의심됩니다.'
-          };
-        }
-
-        if (m.edge > c.edgeMax || m.motion > c.motionMax) {
+        if (m.edge > c.edgeMax) {
+          if (m.luma > 25) {
+            return {
+              level: 'warn',
+              code: 'OPEN',
+              badge: '미부착 경고',
+              note: '선명한 윤곽선(' + m.edge.toFixed(1) + ')이 감지되었습니다. 렌즈가 노출되어 있을 가능성이 높습니다.'
+            };
+          }
           return {
             level: 'caution',
             code: 'DARK_OPEN',
@@ -2274,12 +2280,32 @@
           };
         }
 
-        if (m.quadSpread > c.spreadMax) {
+        if (m.motion > c.motionMax) {
+          return {
+            level: 'caution',
+            code: 'DARK_OPEN',
+            badge: '움직임 주의',
+            note: '연속 프레임 변화가 감지되었습니다. 폰을 잠깐 고정하고 다시 검사해 주세요.'
+          };
+        }
+
+        // 스티커가 조금 덜 가려져 한쪽 가장자리로 빛이 크게 새어 들어오는 경우
+        if (spread > c.spreadMax) {
           return {
             level: 'caution',
             code: 'PEEL',
-            badge: '들뜸 의심',
-            note: '가장자리 밝기 편차(' + m.quadSpread.toFixed(0) + ')가 큽니다. 스티커가 반만 붙었거나 들떴는지 눌러 확인하세요.'
+            badge: '들뜸·덜 가림',
+            note: 'JPEG(' + jpeg.toFixed(1) + ' KB)·윤곽선(' + m.edge.toFixed(1) + ')은 낮지만 가장자리 편차(' + spread.toFixed(0) + ')가 큽니다. 스티커를 중앙에 맞춰 더 덮어주세요.'
+          };
+        }
+
+        // 빛이 투과되어 밝기가 높아도 JPEG·윤곽선·들뜸이 모두 차단된 상태 → 정상 부착!
+        if (m.luma > 35) {
+          return {
+            level: 'ok',
+            code: 'OK_DIFFUSE',
+            badge: '부착됨',
+            note: '빛 투과(밝기 ' + m.luma.toFixed(0) + ')는 있으나 JPEG ' + jpeg.toFixed(1) + ' KB · 윤곽선 ' + m.edge.toFixed(1) + ' · 들뜸 ' + spread.toFixed(0) + '으로 정상 부착입니다.'
           };
         }
 
@@ -2287,7 +2313,7 @@
           level: 'ok',
           code: 'OK',
           badge: '부착됨',
-          note: 'JPEG(' + jpeg.toFixed(1) + ' KB)·차광·초점 차단 지표가 모두 정상 범위입니다.'
+          note: 'JPEG ' + jpeg.toFixed(1) + ' KB · 윤곽선 ' + m.edge.toFixed(1) + ' · 들뜸 ' + spread.toFixed(0) + ' (모든 지표 정상)'
         };
       }
 
@@ -2620,7 +2646,11 @@
           };
 
           const jpegCls = m ? (m.jpegKB <= criteria.jpegMax ? 'ok' : 'warn') : '';
-          const lumaCls = m ? (m.luma <= criteria.lumaMax ? 'ok' : 'warn') : '';
+          const lumaCls = m
+            ? (criteria.mode === 'strictDark'
+                ? (m.luma <= criteria.lumaMax ? 'ok' : 'warn')
+                : '')
+            : '';
           const edgeCls = m ? (m.edge <= criteria.edgeMax ? 'ok' : 'caution') : '';
 
           mGrid.appendChild(makeMetric('JPEG 크기', m ? (m.jpegKB.toFixed(1) + ' KB') : '--', jpegCls));
@@ -2628,23 +2658,23 @@
           mGrid.appendChild(makeMetric('윤곽선(초점)', m ? m.edge.toFixed(1) : '--', edgeCls));
           card.appendChild(mGrid);
 
-          // 게이지 바 (기존 JPEG 모드에서는 JPEG KB 기준, 그 외 밝기 기준)
+          // 게이지 바 (완전 차광 모드에서는 밝기 기준, 정밀 종합·기존 JPEG 모드에서는 JPEG KB 기준)
           const track = document.createElement('div');
           track.className = 'gauge-track';
           const fill = document.createElement('div');
           fill.className = 'gauge-fill' + (level ? ' ' + level : '');
-          const isJpegGauge = criteria.mode === 'jpegOnly';
+          const isLumaGauge = criteria.mode === 'strictDark';
           const fillPct = m
-            ? (isJpegGauge
-                ? Math.min(100, Math.max(4, (m.jpegKB / 10) * 100))
-                : Math.min(100, Math.max(3, (m.luma / 255) * 100)))
+            ? (isLumaGauge
+                ? Math.min(100, Math.max(3, (m.luma / 255) * 100))
+                : Math.min(100, Math.max(4, (m.jpegKB / 10) * 100)))
             : (lens.state === 'measuring' ? 18 : 0);
           fill.style.width = fillPct + '%';
           const mark = document.createElement('div');
           mark.className = 'gauge-mark';
-          mark.style.left = isJpegGauge
-            ? (Math.min(96, Math.max(4, (criteria.jpegMax / 10) * 100)) + '%')
-            : (markPct + '%');
+          mark.style.left = isLumaGauge
+            ? (markPct + '%')
+            : (Math.min(96, Math.max(4, (criteria.jpegMax / 10) * 100)) + '%');
           track.appendChild(fill);
           track.appendChild(mark);
           card.appendChild(track);
@@ -3196,24 +3226,16 @@
           showToast('스티커가 붙은 상태에서 눌러주세요 (JPEG ' + maxJpeg.toFixed(1) + 'KB, 윤곽선 ' + maxEdge.toFixed(1) + ')');
           return;
         }
-        settings.jpegLimitKB = clampJpegKB(Math.max(2.5, maxJpeg + 1.2));
-        if (maxLuma > 75) {
-          settings.preset = 'translucent';
-          settings.edgeLimit = clampEdge(Math.max(3.0, maxEdge + 1.5));
-          saveSettings();
-          syncSettingsUI();
-          evaluateAll({ isSimulation: isLastSimulation, allowAuto: false, elapsedMs: lastElapsedMs });
-          showToast('빛 투과 감지 → [반투명·컬러] (JPEG ' + settings.jpegLimitKB.toFixed(1) + 'KB) 맞춤 완료');
-          return;
-        }
-
         settings.preset = 'hybrid';
-        settings.threshold = clampThreshold(Math.max(12, Math.ceil(maxLuma + 10)));
+        settings.jpegLimitKB = clampJpegKB(Math.max(2.5, maxJpeg + 1.5));
         settings.edgeLimit = clampEdge(Math.max(3.5, maxEdge + 1.8));
+        if (maxLuma <= 65) {
+          settings.threshold = clampThreshold(Math.max(12, Math.ceil(maxLuma + 10)));
+        }
         saveSettings();
         syncSettingsUI();
         evaluateAll({ isSimulation: isLastSimulation, allowAuto: false, elapsedMs: lastElapsedMs });
-        showToast('JPEG ' + settings.jpegLimitKB.toFixed(1) + 'KB · 밝기 ' + settings.threshold + ' 자동 맞춤 완료');
+        showToast('JPEG ' + settings.jpegLimitKB.toFixed(1) + 'KB · 윤곽선 ' + settings.edgeLimit.toFixed(1) + ' 자동 맞춤 완료');
       });
 
       // 프라이버시 모드
