@@ -3,32 +3,81 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#0b0f17">
+  <meta name="theme-color" content="#0c1017" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f5f7fa" media="(prefers-color-scheme: light)">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="보안카메라">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231d4ed8'/%3E%3Cpath d='M32 12l16 7v12c0 10.5-6.8 18.8-16 21-9.2-2.2-16-10.5-16-21V19l16-7z' fill='%23fff' fill-opacity='.95'/%3E%3Cpath d='M25 32l5 5 10-10' stroke='%231d4ed8' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%231d4ed8'/%3E%3Cpath d='M90 34l46 20v34c0 30-19.5 53.5-46 60-26.5-6.5-46-30-46-60V54l46-20z' fill='%23fff'/%3E%3Cpath d='M70 90l14 14 28-28' stroke='%231d4ed8' stroke-width='12' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
-  <title>보안카메라 무음 확인</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f172a'/%3E%3Cpath d='M32 12l16 6.5V31c0 10.6-6.8 18.8-16 21-9.2-2.2-16-10.4-16-21V18.5L32 12z' fill='none' stroke='%2310b981' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M24.5 32.5l5 5 10.5-10.5' fill='none' stroke='%23f8fafc' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%230f172a'/%3E%3Cpath d='M90 34l46 19v35c0 30-19.5 53.5-46 60-26.5-6.5-46-30-46-60V53l46-19z' fill='none' stroke='%2310b981' stroke-width='11' stroke-linejoin='round'/%3E%3Cpath d='M69 91l14 14 29-29' fill='none' stroke='%23f8fafc' stroke-width='12' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <title>보안카메라 무음 검사</title>
   <style>
     :root {
-      --bg: #0b0f17;
-      --surface: #141b27;
-      --surface-2: #1c2536;
-      --border: rgba(255, 255, 255, 0.09);
-      --text: #f3f6fc;
-      --muted: #94a3b8;
-      --accent: #3b82f6;
-      --ok: #10b981;
-      --ok-bg: rgba(16, 185, 129, 0.14);
-      --ok-border: rgba(16, 185, 129, 0.42);
-      --warn: #ef4444;
-      --warn-bg: rgba(239, 68, 68, 0.15);
-      --warn-border: rgba(239, 68, 68, 0.5);
-      --info: #f59e0b;
-      --info-bg: rgba(245, 158, 11, 0.14);
-      --info-border: rgba(245, 158, 11, 0.42);
-      --radius: 18px;
+      --bg: #f5f7fa;
+      --bg-subtle: #ebeff5;
+      --surface: #ffffff;
+      --surface-2: #f1f4f9;
+      --border: rgba(15, 23, 42, 0.1);
+      --border-strong: rgba(15, 23, 42, 0.18);
+      --text: #0f172a;
+      --text-2: #334155;
+      --muted: #475569;
+      --accent: #0f52ba;
+      --accent-hover: #0c449b;
+      --accent-soft: rgba(15, 82, 186, 0.1);
+      --ok: #059669;
+      --ok-text: #065f46;
+      --ok-bg: #ecfdf5;
+      --ok-border: rgba(5, 150, 105, 0.32);
+      --warn: #dc2626;
+      --warn-text: #991b1b;
+      --warn-bg: #fef2f2;
+      --warn-border: rgba(220, 38, 38, 0.34);
+      --caution: #d97706;
+      --caution-text: #92400e;
+      --caution-bg: #fffbeb;
+      --caution-border: rgba(217, 119, 6, 0.34);
+      --dock-bg: rgba(255, 255, 255, 0.92);
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-dock: 0 -4px 18px rgba(15, 23, 42, 0.06);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --focus: 0 0 0 3px rgba(15, 82, 186, 0.28);
+      color-scheme: light dark;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0c1017;
+        --bg-subtle: #121822;
+        --surface: #151c27;
+        --surface-2: #1c2534;
+        --border: rgba(226, 232, 240, 0.1);
+        --border-strong: rgba(226, 232, 240, 0.18);
+        --text: #f1f5f9;
+        --text-2: #cbd5e1;
+        --muted: #94a3b8;
+        --accent: #3b82f6;
+        --accent-hover: #2563eb;
+        --accent-soft: rgba(59, 130, 246, 0.16);
+        --ok: #10b981;
+        --ok-text: #6ee7b7;
+        --ok-bg: rgba(16, 185, 129, 0.12);
+        --ok-border: rgba(16, 185, 129, 0.34);
+        --warn: #ef4444;
+        --warn-text: #fca5a5;
+        --warn-bg: rgba(239, 68, 68, 0.13);
+        --warn-border: rgba(239, 68, 68, 0.38);
+        --caution: #f59e0b;
+        --caution-text: #fcd34d;
+        --caution-bg: rgba(245, 158, 11, 0.12);
+        --caution-border: rgba(245, 158, 11, 0.35);
+        --dock-bg: rgba(12, 16, 23, 0.92);
+        --shadow-sm: none;
+        --shadow-dock: 0 -6px 22px rgba(0, 0, 0, 0.4);
+        --focus: 0 0 0 3px rgba(59, 130, 246, 0.38);
+      }
     }
 
     * {
@@ -36,153 +85,324 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    body {
-      margin: 0;
-      min-height: 100dvh;
-      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Inter", system-ui, sans-serif;
-      background: radial-gradient(circle at 50% 0%, #162238 0%, var(--bg) 62%);
+    ::selection {
+      background: var(--accent-soft);
       color: var(--text);
-      display: flex;
-      justify-content: center;
-      padding: max(16px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom));
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+      word-break: keep-all;
+      -webkit-font-smoothing: antialiased;
+      caret-color: var(--accent);
     }
 
     .app {
       width: 100%;
-      max-width: 440px;
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100dvh;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      padding-top: max(12px, env(safe-area-inset-top));
+      padding-left: 16px;
+      padding-right: 16px;
+      padding-bottom: calc(96px + env(safe-area-inset-bottom));
+      gap: 14px;
     }
 
-    header {
+    /* 상단 헤더 */
+    .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 2px;
+      gap: 10px;
+      padding: 2px 0;
     }
 
     .brand {
       display: flex;
       align-items: center;
       gap: 10px;
+      min-width: 0;
     }
 
-    .brand-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 11px;
-      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
       display: grid;
       place-items: center;
-      font-size: 18px;
-      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.35);
+      color: var(--accent);
+      flex-shrink: 0;
     }
 
-    h1 {
+    .brand-title {
       margin: 0;
-      font-size: 18px;
+      font-size: 1.0625rem;
       font-weight: 700;
       letter-spacing: -0.02em;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .subtitle {
-      font-size: 12px;
+    .brand-meta {
+      font-size: 0.78rem;
       color: var(--muted);
+      line-height: 1.25;
       margin-top: 2px;
     }
 
-    .pill {
-      font-size: 11px;
+    .mode-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.78rem;
       font-weight: 600;
       padding: 5px 10px;
       border-radius: 999px;
-      background: var(--surface-2);
-      color: var(--muted);
-      border: 1px solid var(--border);
-      white-space: nowrap;
-    }
-
-    .status-card {
-      border-radius: 22px;
-      padding: 22px 18px;
       background: var(--surface);
       border: 1px solid var(--border);
-      text-align: center;
+      color: var(--text-2);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .mode-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--muted);
+    }
+
+    .mode-pill.active .mode-dot {
+      background: var(--ok);
+    }
+
+    /* 상단 내비게이션 탭 */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      padding: 4px;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 6px;
+      border-radius: var(--radius-sm);
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
       cursor: pointer;
-      transition: background 0.25s ease, border-color 0.25s ease, transform 0.12s ease;
+      transition: background 0.16s ease, color 0.16s ease;
     }
 
-    .status-card:active {
-      transform: scale(0.99);
+    .tab-btn:hover {
+      color: var(--text);
     }
 
-    .status-card.ok {
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tab-count {
+      font-size: 0.72rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--muted);
+    }
+
+    .tab-btn.active .tab-count {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .view {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .view.active {
+      display: flex;
+    }
+
+    /* 공통 포커스 & 버튼 */
+    button, input, select {
+      font-family: inherit;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+      outline: none;
+      box-shadow: var(--focus);
+    }
+
+    .icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      display: inline-block;
+    }
+
+    .icon-sm {
+      width: 15px;
+      height: 15px;
+    }
+
+    .icon-lg {
+      width: 26px;
+      height: 26px;
+    }
+
+    /* 종합 판정 카드 */
+    .verdict {
+      width: 100%;
+      border-radius: var(--radius-lg);
+      padding: 16px 16px 13px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      text-align: left;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.12s ease;
+    }
+
+    .verdict:active:not(:disabled) {
+      transform: scale(0.992);
+    }
+
+    .verdict.ok {
       background: var(--ok-bg);
       border-color: var(--ok-border);
     }
 
-    .status-card.warn {
+    .verdict.warn {
       background: var(--warn-bg);
       border-color: var(--warn-border);
-      animation: warnPulse 1.6s ease-in-out 2;
     }
 
-    .status-card.info {
-      background: var(--info-bg);
-      border-color: var(--info-border);
+    .verdict.caution {
+      background: var(--caution-bg);
+      border-color: var(--caution-border);
     }
 
-    @keyframes warnPulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
-      50% { box-shadow: 0 0 0 8px rgba(239, 68, 68, 0.18); }
+    .verdict-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
     }
 
-    .status-badge {
-      width: 58px;
-      height: 58px;
-      margin: 0 auto 10px;
-      border-radius: 50%;
+    .verdict-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
       display: grid;
       place-items: center;
-      font-size: 30px;
-      background: rgba(255, 255, 255, 0.07);
+      background: var(--surface-2);
+      color: var(--text-2);
+      flex-shrink: 0;
     }
 
-    .spinner {
-      width: 28px;
-      height: 28px;
-      border: 3px solid rgba(255, 255, 255, 0.18);
-      border-top-color: #60a5fa;
-      border-radius: 50%;
-      animation: spin 0.75s linear infinite;
+    .verdict.ok .verdict-icon {
+      background: var(--ok);
+      color: #ffffff;
+    }
+
+    .verdict.warn .verdict-icon {
+      background: var(--warn);
+      color: #ffffff;
+    }
+
+    .verdict.caution .verdict-icon {
+      background: var(--caution);
+      color: #ffffff;
+    }
+
+    .verdict-copy {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .verdict-title {
+      margin: 0;
+      font-size: 1.38rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.26;
+    }
+
+    .verdict.ok .verdict-title { color: var(--ok-text); }
+    .verdict.warn .verdict-title { color: var(--warn-text); }
+    .verdict.caution .verdict-title { color: var(--caution-text); }
+
+    .verdict-desc {
+      margin: 5px 0 0;
+      font-size: 0.88rem;
+      color: var(--text-2);
+      line-height: 1.5;
+    }
+
+    .verdict.ok .verdict-desc { color: var(--ok-text); opacity: 0.9; }
+    .verdict.warn .verdict-desc { color: var(--warn-text); opacity: 0.92; }
+    .verdict.caution .verdict-desc { color: var(--caution-text); opacity: 0.92; }
+
+    .verdict-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 0.77rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .verdict.ok .verdict-foot { border-top-color: var(--ok-border); color: var(--ok-text); opacity: 0.85; }
+    .verdict.warn .verdict-foot { border-top-color: var(--warn-border); color: var(--warn-text); opacity: 0.88; }
+    .verdict.caution .verdict-foot { border-top-color: var(--caution-border); color: var(--caution-text); opacity: 0.88; }
+
+    /* 스피너 */
+    .spin {
+      animation: spin 0.8s linear infinite;
     }
 
     @keyframes spin {
       to { transform: rotate(360deg); }
     }
 
-    .status-title {
-      margin: 0 0 6px;
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
-    .status-desc {
-      margin: 0;
-      font-size: 13.5px;
-      line-height: 1.5;
-      color: #cbd5e1;
-    }
-
-    .timestamp {
-      margin-top: 10px;
-      font-size: 12px;
-      color: var(--muted);
-      font-variant-numeric: tabular-nums;
-    }
-
+    /* 자동 단축어 카운트다운 배너 & 긴급 액션 */
     .auto-banner {
       display: none;
       width: 100%;
@@ -190,12 +410,13 @@
       justify-content: space-between;
       gap: 10px;
       padding: 12px 14px;
-      border-radius: 14px;
-      background: rgba(59, 130, 246, 0.16);
-      border: 1px solid rgba(59, 130, 246, 0.45);
-      color: #dbeafe;
-      font-size: 13px;
+      border-radius: var(--radius-md);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      color: var(--text);
+      font-size: 0.86rem;
       font-weight: 600;
+      cursor: pointer;
       text-align: left;
     }
 
@@ -203,184 +424,531 @@
       display: flex;
     }
 
-    .auto-cancel-tag {
-      font-size: 12px;
-      font-weight: 700;
+    .auto-cancel-chip {
       padding: 4px 10px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.14);
-      color: #fff;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text);
       white-space: nowrap;
     }
 
-    .grid {
+    .urgent-row {
+      display: none;
+      gap: 8px;
+    }
+
+    .urgent-row.visible {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
     }
 
-    .cam-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px 13px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      transition: border-color 0.2s ease, transform 0.1s ease, background 0.2s ease;
-      text-align: left;
-      color: var(--text);
-      width: 100%;
+    .btn-danger {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: none;
+      background: var(--warn);
+      color: #ffffff;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.15s ease, transform 0.1s ease;
     }
 
-    .cam-card:active:not(:disabled) {
-      transform: scale(0.98);
+    .btn-danger:active { transform: scale(0.985); }
+
+    .btn-outline-danger {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--warn-border);
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.15s ease, transform 0.1s ease;
     }
 
-    .cam-card.ok { border-color: var(--ok-border); }
-    .cam-card.warn { border-color: var(--warn-border); }
+    .btn-outline-danger:active { transform: scale(0.985); }
 
-    .cam-header {
+    /* 섹션 헤더 */
+    .section-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 13px;
-      font-weight: 700;
-      width: 100%;
+      gap: 8px;
+      margin-top: 4px;
     }
 
-    .cam-state {
-      font-size: 11px;
+    .section-title {
+      margin: 0;
+      font-size: 0.85rem;
       font-weight: 700;
-      padding: 3px 8px;
+      color: var(--text-2);
+    }
+
+    .section-action {
+      border: none;
+      background: transparent;
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 6px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .section-action:hover {
+      background: var(--accent-soft);
+    }
+
+    /* 렌즈 카드 목록 */
+    .lens-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .lens-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .lens-card.ok { border-color: var(--ok-border); }
+    .lens-card.warn { border-color: var(--warn-border); }
+    .lens-card.caution { border-color: var(--caution-border); }
+
+    .lens-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .lens-ident {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .lens-thumb-btn {
+      position: relative;
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      padding: 0;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      color: var(--muted);
+    }
+
+    .lens-thumb-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: filter 0.18s ease, opacity 0.18s ease;
+    }
+
+    .lens-thumb-img.blurred {
+      filter: blur(7px) brightness(0.85);
+      transform: scale(1.15);
+    }
+
+    .lens-thumb-img.hidden {
+      opacity: 0;
+    }
+
+    .lens-thumb-overlay {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      color: #ffffff;
+      background: rgba(15, 23, 42, 0.28);
+      pointer-events: none;
+    }
+
+    .lens-name-wrap {
+      min-width: 0;
+    }
+
+    .lens-name {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .lens-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    .lens-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .status-chip {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 9px;
       border-radius: 999px;
       background: var(--surface-2);
       color: var(--muted);
+      white-space: nowrap;
     }
 
-    .cam-state.ok { background: var(--ok-bg); color: #34d399; }
-    .cam-state.warn { background: var(--warn-bg); color: #f87171; }
+    .status-chip.ok { background: var(--ok-bg); color: var(--ok-text); }
+    .status-chip.warn { background: var(--warn-bg); color: var(--warn-text); }
+    .status-chip.caution { background: var(--caution-bg); color: var(--caution-text); }
 
-    .metric-row {
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-2);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, transform 0.1s ease;
+    }
+
+    .icon-btn:hover:not(:disabled) {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: transparent;
+    }
+
+    .icon-btn:active:not(:disabled) { transform: scale(0.95); }
+    .icon-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    /* 3개 광학 지표 바 */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .metric-cell {
+      background: var(--surface-2);
+      border-radius: var(--radius-sm);
+      padding: 8px 9px;
       display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      width: 100%;
+      flex-direction: column;
+      gap: 3px;
     }
 
-    .metric-label {
-      font-size: 11.5px;
+    .metric-k {
+      font-size: 0.75rem;
       color: var(--muted);
+      font-weight: 600;
     }
 
-    .metric-val {
-      font-size: 22px;
+    .metric-v {
+      font-size: 0.96rem;
       font-weight: 800;
       font-variant-numeric: tabular-nums;
+      color: var(--text);
+      line-height: 1.2;
     }
 
-    .bar-track {
+    .metric-v.ok { color: var(--ok); }
+    .metric-v.warn { color: var(--warn); }
+    .metric-v.caution { color: var(--caution); }
+
+    .gauge-track {
       position: relative;
-      height: 7px;
-      width: 100%;
+      height: 6px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
+      background: var(--surface-2);
       overflow: visible;
     }
 
-    .bar-fill {
+    .gauge-fill {
       height: 100%;
       width: 0%;
       border-radius: 999px;
-      background: #60a5fa;
-      transition: width 0.3s ease, background 0.2s ease;
+      background: var(--accent);
+      transition: width 0.25s ease, background 0.2s ease;
     }
 
-    .bar-fill.ok { background: var(--ok); }
-    .bar-fill.warn { background: var(--warn); }
+    .gauge-fill.ok { background: var(--ok); }
+    .gauge-fill.warn { background: var(--warn); }
+    .gauge-fill.caution { background: var(--caution); }
 
-    .bar-threshold {
+    .gauge-mark {
       position: absolute;
       top: -3px;
       bottom: -3px;
       width: 2px;
-      background: rgba(255, 255, 255, 0.65);
+      background: var(--text);
+      opacity: 0.55;
       border-radius: 2px;
       pointer-events: none;
     }
 
-    .cam-tap-hint {
-      font-size: 11px;
+    .lens-note {
+      font-size: 0.8125rem;
       color: var(--muted);
-      opacity: 0.78;
+      line-height: 1.45;
     }
 
-    .actions {
-      display: flex;
-      gap: 10px;
-    }
+    .lens-card.warn .lens-note { color: var(--warn-text); }
+    .lens-card.caution .lens-note { color: var(--caution-text); }
 
-    button {
-      font-family: inherit;
-      cursor: pointer;
-      border: none;
-      border-radius: 14px;
-      font-weight: 700;
-      font-size: 15px;
-      padding: 14px 16px;
-      transition: transform 0.1s ease, opacity 0.15s ease;
-    }
-
-    button:active:not(:disabled) { transform: scale(0.98); }
-    button:disabled { opacity: 0.55; cursor: not-allowed; }
-
-    .btn-primary {
-      flex: 1;
-      background: linear-gradient(135deg, #3b82f6, #2563eb);
-      color: #fff;
-      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.3);
-    }
-
-    .btn-warn {
-      width: 100%;
-      background: var(--warn);
-      color: #fff;
-      display: none;
-    }
-
-    .btn-warn.visible { display: block; }
-
-    .panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-    }
-
-    .panel-toggle {
-      width: 100%;
-      background: transparent;
-      color: var(--text);
+    /* 프리셋 퀵바 */
+    .quick-strip {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 14px 16px;
-      font-size: 14px;
-      font-weight: 700;
-      border-radius: 0;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
     }
 
-    .panel-body {
-      padding: 0 16px 16px;
+    .quick-strip-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-2);
+      white-space: nowrap;
+    }
+
+    .pill-group {
+      display: inline-flex;
+      gap: 4px;
+      background: var(--bg-subtle);
+      padding: 3px;
+      border-radius: 9px;
+    }
+
+    .pill-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 7px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .pill-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* 실시간 부착 도우미 패널 (인라인 오버레이 뷰) */
+    .live-panel {
       display: none;
       flex-direction: column;
-      gap: 16px;
-      border-top: 1px solid var(--border);
+      gap: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
     }
 
-    .panel-body.open {
+    .live-panel.active {
       display: flex;
-      padding-top: 14px;
+    }
+
+    .live-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .live-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .live-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--warn);
+    }
+
+    .live-panel.ok .live-dot {
+      background: var(--ok);
+    }
+
+    .live-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: #0b0e14;
+      border: 2px solid var(--border);
+      display: grid;
+      place-items: center;
+      transition: border-color 0.2s ease;
+    }
+
+    .live-panel.ok .live-stage {
+      border-color: var(--ok);
+    }
+
+    .live-panel.warn .live-stage {
+      border-color: var(--warn);
+    }
+
+    .live-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: filter 0.2s ease, opacity 0.2s ease;
+    }
+
+    .live-video.masked {
+      filter: blur(18px) brightness(0.45);
+      transform: scale(1.1);
+    }
+
+    .live-hud {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 14px;
+      text-align: center;
+      background: rgba(9, 13, 20, 0.36);
+      color: #ffffff;
+    }
+
+    .live-panel.ok .live-hud {
+      background: rgba(5, 150, 105, 0.62);
+    }
+
+    .live-verdict {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .live-sub {
+      font-size: 0.82rem;
+      opacity: 0.92;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .live-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    /* 기록 탭 */
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .history-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .history-left {
+      min-width: 0;
+    }
+
+    .history-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .history-meta {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .empty-state {
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 28px 18px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.86rem;
+      line-height: 1.55;
+    }
+
+    /* 설정 카드 */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 0.95rem;
+      font-weight: 800;
+      letter-spacing: -0.015em;
     }
 
     .field {
@@ -394,56 +962,160 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      font-size: 13px;
+      font-size: 0.86rem;
       font-weight: 600;
+      color: var(--text);
+    }
+
+    .field-val {
+      font-variant-numeric: tabular-nums;
+      color: var(--accent);
+      font-weight: 700;
     }
 
     .hint {
-      font-size: 12px;
+      font-size: 0.8125rem;
       color: var(--muted);
-      line-height: 1.45;
+      line-height: 1.5;
     }
 
     input[type="range"] {
       width: 100%;
       accent-color: var(--accent);
+      cursor: pointer;
     }
 
-    input[type="text"] {
+    input[type="text"],
+    select {
       width: 100%;
       background: var(--surface-2);
       border: 1px solid var(--border);
       color: var(--text);
       border-radius: 10px;
       padding: 10px 12px;
-      font-size: 14px;
-      font-family: inherit;
+      font-size: 0.9rem;
     }
 
     .segmented {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 4px;
-      background: var(--surface-2);
+      background: var(--bg-subtle);
       padding: 4px;
-      border-radius: 12px;
+      border-radius: 11px;
       border: 1px solid var(--border);
     }
 
+    .segmented.two {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
     .seg-btn {
+      border: none;
       background: transparent;
       color: var(--muted);
-      font-size: 12.5px;
+      font-size: 0.8rem;
       font-weight: 700;
-      padding: 9px 6px;
-      border-radius: 9px;
+      padding: 8px 6px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
     }
 
     .seg-btn.active {
-      background: var(--accent);
-      color: #fff;
-      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.35);
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
     }
+
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .switch-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .switch-label {
+      font-size: 0.87rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .switch-sub {
+      font-size: 0.8125rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .switch {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 44px;
+      height: 26px;
+      border-radius: 999px;
+      background: var(--border-strong);
+      position: relative;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.18s ease;
+    }
+
+    .switch::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
+      transition: transform 0.18s ease;
+    }
+
+    .switch:checked {
+      background: var(--accent);
+    }
+
+    .switch:checked::after {
+      transform: translateX(18px);
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:active:not(:disabled) { transform: scale(0.985); }
+    .btn-secondary:disabled { opacity: 0.5; cursor: not-allowed; }
 
     .url-box {
       display: flex;
@@ -454,13 +1126,13 @@
     .url-preview {
       flex: 1;
       min-width: 0;
-      background: #0d131f;
+      background: var(--bg-subtle);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 9px 10px;
-      font-size: 11.5px;
-      color: #93c5fd;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.76rem;
+      color: var(--accent);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
@@ -468,285 +1140,601 @@
       align-items: center;
     }
 
-    .btn-copy {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      font-size: 12.5px;
-      padding: 9px 12px;
-      border-radius: 10px;
-      white-space: nowrap;
+    .guide-list {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.8rem;
+      color: var(--text-2);
+      line-height: 1.5;
     }
 
-    .sim-row {
+    /* 하단 엄지 고정 액션 바 */
+    .dock {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 30;
+      background: var(--dock-bg);
+      border-top: 1px solid var(--border);
+      box-shadow: var(--shadow-dock);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      padding: 10px 16px max(12px, env(safe-area-inset-bottom));
+    }
+
+    .dock-inner {
+      max-width: 448px;
+      margin: 0 auto;
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 10px;
     }
 
-    .btn-ghost {
-      background: var(--surface-2);
-      color: #cbd5e1;
-      border: 1px solid var(--border);
-      font-size: 13px;
-      padding: 10px 12px;
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 13px 16px;
+      border-radius: var(--radius-md);
+      border: none;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease, opacity 0.15s ease;
     }
 
+    .btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
+    .btn-primary:active:not(:disabled) { transform: scale(0.985); }
+    .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-dock-alt {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 13px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease, border-color 0.15s ease;
+    }
+
+    .btn-dock-alt.active {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+      color: var(--warn-text);
+    }
+
+    .btn-dock-alt:active:not(:disabled) { transform: scale(0.985); }
+    .btn-dock-alt:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* 숨겨진 카메라 처리 엘리먼트 */
     .hidden-media {
       position: fixed;
-      width: 1px;
-      height: 1px;
+      width: 2px;
+      height: 2px;
       opacity: 0;
       pointer-events: none;
       top: -9999px;
       left: -9999px;
     }
 
+    /* 토스트 */
     .toast {
       position: fixed;
-      bottom: max(20px, env(safe-area-inset-bottom));
+      bottom: calc(82px + env(safe-area-inset-bottom));
       left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      background: #1e293b;
-      color: #f8fafc;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      padding: 10px 16px;
+      transform: translateX(-50%) translateY(12px);
+      background: var(--text);
+      color: var(--bg);
+      padding: 9px 15px;
       border-radius: 999px;
-      font-size: 13px;
+      font-size: 0.82rem;
       font-weight: 600;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-      z-index: 20;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      z-index: 40;
       white-space: nowrap;
+      max-width: calc(100vw - 32px);
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .toast.show {
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
   </style>
 </head>
 <body>
-  <main class="app">
-    <header>
+  <div class="app">
+    <!-- 상단 헤더 -->
+    <header class="topbar">
       <div class="brand">
-        <div class="brand-icon" aria-hidden="true">🛡️</div>
+        <div class="brand-mark" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3l7 3v5.5c0 4.9-3.1 8.6-7 9.5-3.9-.9-7-4.6-7-9.5V6l7-3z"/>
+            <path d="M9 12.2l2.1 2.1 4-4.1"/>
+          </svg>
+        </div>
         <div>
-          <h1>보안카메라 무음 확인</h1>
-          <div class="subtitle">전·후면 중앙 밝기 자동 측정</div>
+          <h1 class="brand-title">보안카메라 무음 검사</h1>
+          <div id="engineSummary" class="brand-meta">JPEG + 광학 4중 판정 · 정밀 종합</div>
         </div>
       </div>
-      <span id="modePill" class="pill">무음 모드</span>
+      <div id="modePill" class="mode-pill">
+        <span class="mode-dot" aria-hidden="true"></span>
+        <span id="modePillText">무음 모드</span>
+      </div>
     </header>
 
-    <section id="statusCard" class="status-card" aria-live="polite">
-      <div id="statusBadge" class="status-badge">
-        <div class="spinner" aria-hidden="true"></div>
+    <!-- 3탭 내비게이션 -->
+    <nav class="tabs" role="tablist" aria-label="화면 이동">
+      <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="inspect">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/></svg>
+        <span>검사</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="history">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <span>기록</span>
+        <span id="historyCount" class="tab-count">0</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="settings">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M19.4 15a1.7 1.7 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.82-.33 1.7 1.7 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1-1.51 1.7 1.7 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .33-1.82 1.7 1.7 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.51-1 1.7 1.7 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.82.33h.08a1.7 1.7 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.51h.08a1.7 1.7 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.33 1.82v.08a1.7 1.7 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg>
+        <span>설정</span>
+      </button>
+    </nav>
+
+    <!-- [탭 1] 검사 화면 -->
+    <main id="viewInspect" class="view active">
+      <!-- 실시간 부착 도우미 패널 -->
+      <section id="livePanel" class="live-panel" aria-live="polite">
+        <div class="live-head">
+          <h2 class="live-title">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span id="liveTitleText">실시간 부착 도우미</span>
+          </h2>
+          <button id="liveCloseBtn" type="button" class="btn-secondary">종료</button>
+        </div>
+
+        <div class="live-stage">
+          <video id="liveVideo" class="live-video masked" playsinline muted autoplay></video>
+          <div class="live-hud">
+            <div id="liveVerdict" class="live-verdict">카메라 연결 중...</div>
+            <div id="liveSub" class="live-sub">스티커를 렌즈에 맞추면 자동으로 부착을 감지합니다.</div>
+          </div>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric-cell">
+            <span class="metric-k">JPEG 크기</span>
+            <span id="liveJpeg" class="metric-v">--</span>
+          </div>
+          <div class="metric-cell">
+            <span class="metric-k">밝기 (0-255)</span>
+            <span id="liveLuma" class="metric-v">--</span>
+          </div>
+          <div class="metric-cell">
+            <span class="metric-k">윤곽선(초점)</span>
+            <span id="liveEdge" class="metric-v">--</span>
+          </div>
+        </div>
+
+        <div class="live-controls">
+          <button id="liveSwitchBtn" type="button" class="btn-secondary">렌즈 전환</button>
+          <button id="liveMaskBtn" type="button" class="btn-secondary">영상 흐림 해제</button>
+        </div>
+      </section>
+
+      <!-- 종합 판정 배너 -->
+      <button id="verdictCard" type="button" class="verdict" aria-live="polite">
+        <div class="verdict-top">
+          <div id="verdictIcon" class="verdict-icon" aria-hidden="true"></div>
+          <div class="verdict-copy">
+            <h2 id="verdictTitle" class="verdict-title">카메라 검사 준비 중</h2>
+            <p id="verdictDesc" class="verdict-desc">전·후면 렌즈의 밝기, 윤곽선, 가장자리 빛샘을 무음으로 측정합니다.</p>
+          </div>
+        </div>
+        <div class="verdict-foot">
+          <span id="verdictTime">대기 중</span>
+          <span>탭하여 즉시 재검사</span>
+        </div>
+      </button>
+
+      <!-- 단축어 자동 실행 카운트다운 -->
+      <button id="autoBanner" type="button" class="auto-banner">
+        <span id="autoBannerText">단축어 실행 준비 중...</span>
+        <span class="auto-cancel-chip">취소</span>
+      </button>
+
+      <!-- 경고 발생 시 퀵 액션 -->
+      <div id="urgentRow" class="urgent-row">
+        <button id="urgentLiveBtn" type="button" class="btn-danger">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
+          <span>실시간으로 붙이기</span>
+        </button>
+        <button id="urgentShortcutBtn" type="button" class="btn-outline-danger">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          <span>미리 알림 등록</span>
+        </button>
       </div>
-      <h2 id="statusTitle" class="status-title">카메라 검사 준비 중...</h2>
-      <p id="statusDesc" class="status-desc">전면과 후면 렌즈 밝기를 소리 없이 확인합니다.</p>
-      <div id="timestamp" class="timestamp"></div>
+
+      <!-- 판정 방식 빠른 전환 -->
+      <div class="quick-strip">
+        <span class="quick-strip-label">판정 방식</span>
+        <div class="pill-group" role="radiogroup" aria-label="판정 방식 선택">
+          <button type="button" class="pill-btn" data-preset="hybrid">정밀 종합</button>
+          <button type="button" class="pill-btn" data-preset="translucent">반투명·컬러</button>
+          <button type="button" class="pill-btn" data-preset="jpegOnly">기존 JPEG</button>
+        </div>
+      </div>
+
+      <!-- 렌즈별 정밀 결과 -->
+      <div class="section-head">
+        <h3 id="lensSectionTitle" class="section-title">렌즈별 광학 분석</h3>
+        <button id="togglePeekAllBtn" type="button" class="section-action">미리보기 표시</button>
+      </div>
+
+      <section id="lensList" class="lens-list" aria-label="렌즈별 검사 결과"></section>
+    </main>
+
+    <!-- [탭 2] 검사 기록 화면 -->
+    <section id="viewHistory" class="view" aria-label="최근 검사 기록">
+      <div class="section-head">
+        <h3 class="section-title">최근 검사 기록 (최대 20건)</h3>
+        <button id="clearHistoryBtn" type="button" class="section-action">기록 비우기</button>
+      </div>
+      <div id="historyList" class="history-list"></div>
     </section>
 
-    <button id="autoBanner" type="button" class="auto-banner">
-      <span id="autoBannerText">단축어 실행 준비 중...</span>
-      <span class="auto-cancel-tag">취소</span>
-    </button>
+    <!-- [탭 3] 설정 및 단축어 화면 -->
+    <section id="viewSettings" class="view" aria-label="검사 설정 및 단축어 연동">
+      <!-- 회사 도착 자동화 빠른 설정 -->
+      <div class="card">
+        <h3 class="card-title">회사 도착 자동화 (07:00~10:00) 빠른 적용</h3>
+        <div class="hint">
+          기존 15단계 단축어(사진 촬영 셔터음)를 <strong>무음 URL 열기 1단계 + 조건문 없는 미리 알림 1단계</strong>로 대체하는 추천 세팅입니다.
+        </div>
+        <button id="applyArrivalPresetBtn" type="button" class="btn-primary">
+          도착 자동화 추천 설정 적용 · URL 복사
+        </button>
+        <ol class="guide-list">
+          <li><strong>Safari 1회 고정</strong>: 주소창 왼쪽 아이콘 → <strong>웹사이트 설정 → 카메라 → 허용</strong></li>
+          <li><strong>도착 자동화</strong>: 기존 07:00~10:00 도착 자동화의 동작을 <strong>URL 열기</strong> 1개로 교체 후 복사된 URL 붙여넣기</li>
+          <li><strong>수신 단축어 (<code>보안스티커 결과</code>)</strong>: 조건문 없이 <strong>미리 알림에 [단축어 입력] 추가 (알림 없음)</strong> 1개만 추가</li>
+        </ol>
+      </div>
 
-    <button id="shortcutBtn" type="button" class="btn-warn">
-      ⚠️ 미리 알림 단축어 바로 실행
-    </button>
+      <!-- 카메라 검사 기준 설정 -->
+      <div class="card">
+        <h3 class="card-title">카메라 검사 엔진 설정</h3>
 
-    <section class="grid" aria-label="카메라별 측정 결과">
-      <button id="frontCard" type="button" class="cam-card" aria-label="전면 카메라 개별 재검사">
-        <div class="cam-header">
-          <span>전면 카메라</span>
-          <span id="frontState" class="cam-state">대기</span>
-        </div>
-        <div class="metric-row">
-          <span class="metric-label">중앙 밝기</span>
-          <span id="frontVal" class="metric-val">--</span>
-        </div>
-        <div class="bar-track">
-          <div id="frontBar" class="bar-fill"></div>
-          <div id="frontThresholdMark" class="bar-threshold"></div>
-        </div>
-        <div class="cam-tap-hint">탭하여 전면만 재검사</div>
-      </button>
+        <label class="switch-row" for="allLensSwitch">
+          <span class="switch-copy">
+            <span class="switch-label">감지된 모든 렌즈 정밀 검사</span>
+            <span class="switch-sub">후면 초광각·광각·망원 등 기기가 노출하는 모든 물리 렌즈를 순차 확인합니다.</span>
+          </span>
+          <input id="allLensSwitch" type="checkbox" class="switch">
+        </label>
 
-      <button id="backCard" type="button" class="cam-card" aria-label="후면 카메라 개별 재검사">
-        <div class="cam-header">
-          <span>후면 카메라</span>
-          <span id="backState" class="cam-state">대기</span>
-        </div>
-        <div class="metric-row">
-          <span class="metric-label">중앙 밝기</span>
-          <span id="backVal" class="metric-val">--</span>
-        </div>
-        <div class="bar-track">
-          <div id="backBar" class="bar-fill"></div>
-          <div id="backThresholdMark" class="bar-threshold"></div>
-        </div>
-        <div class="cam-tap-hint">탭하여 후면만 재검사</div>
-      </button>
-    </section>
-
-    <div class="actions">
-      <button id="recheckBtn" type="button" class="btn-primary">다시 무음 검사</button>
-    </div>
-
-    <section class="panel">
-      <button id="settingsToggle" type="button" class="panel-toggle" aria-expanded="false">
-        <span>⚙️ 설정 · 자동화 URL 복사</span>
-        <span id="toggleArrow">▾</span>
-      </button>
-      <div id="settingsBody" class="panel-body">
         <div class="field">
           <div class="field-row">
-            <label for="thresholdSlider">스티커 정상 판정 최대 밝기</label>
-            <strong id="thresholdText">25 / 255</strong>
+            <label for="jpegSlider">JPEG 압축 크기 상한 (기존 단축어 기준)</label>
+            <span id="jpegText" class="field-val">4.0 KB</span>
           </div>
-          <input id="thresholdSlider" type="range" min="5" max="70" step="1" value="25">
-          <button id="calibrateBtn" type="button" class="btn-ghost">🎯 현재 스티커 상태로 기준값 자동 맞춤</button>
+          <input id="jpegSlider" type="range" min="1.5" max="10" step="0.5" value="4">
           <div class="hint">
-            중앙 밝기가 기준선 이하이면 부착됨으로 판정합니다. 슬라이더를 움직이면 방금 측정한 결과가 즉시 재판정됩니다.
+            기존 단축어(100px JPEG 변환 ≤ 4 KB)와 동일한 원리입니다. 스티커로 가려질수록 압축 크기가 작아집니다.
           </div>
         </div>
 
         <div class="field">
           <div class="field-row">
-            <span>단축어 자동 실행 모드</span>
+            <label for="thresholdSlider">차광 최대 밝기 기준</label>
+            <span id="thresholdText" class="field-val">25 / 255</span>
           </div>
-          <div class="segmented" role="radiogroup" aria-label="단축어 자동 실행 모드">
-            <button type="button" class="seg-btn" data-mode="off">사용 안 함</button>
-            <button type="button" class="seg-btn" data-mode="warn">경고 시만</button>
-            <button type="button" class="seg-btn" data-mode="all">항상</button>
+          <input id="thresholdSlider" type="range" min="5" max="90" step="1" value="25">
+          <div class="hint">
+            정밀 종합 모드에서 이 값 이하이고 JPEG·윤곽선·들뜸이 기준 이내일 때 정상으로 판정합니다.
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-row">
+            <label for="edgeSlider">윤곽선(초점) 허용 상한</label>
+            <span id="edgeText" class="field-val">4.5</span>
+          </div>
+          <input id="edgeSlider" type="range" min="1.5" max="15" step="0.5" value="4.5">
+          <div class="hint">
+            스티커가 렌즈에 밀착되면 초점이 맞지 않아 윤곽선이 사라집니다. 어두운 곳에서 스티커 없이 정상으로 오판되는 것을 막아줍니다.
+          </div>
+        </div>
+
+        <button id="calibrateBtn" type="button" class="btn-secondary">
+          현재 스티커 상태로 JPEG·밝기·윤곽선 자동 맞춤
+        </button>
+
+        <div class="field">
+          <div class="field-row">
+            <span>렌즈 썸네일 프라이버시</span>
+          </div>
+          <div class="segmented" role="radiogroup" aria-label="썸네일 표시 방식">
+            <button type="button" class="seg-btn" data-privacy="blur">흐리게</button>
+            <button type="button" class="seg-btn" data-privacy="hidden">항상 숨김</button>
+            <button type="button" class="seg-btn" data-privacy="warnOnly">경고 시만</button>
           </div>
           <div class="hint">
-            <strong>사용 안 함</strong>은 팝업이 전혀 뜨지 않습니다. <strong>경고 시만</strong>은 스티커 미부착일 때만, <strong>항상</strong>은 정상·경고 모두 단축어를 호출합니다.
+            촬영된 스냅샷은 서버나 기기에 저장되지 않으며, 썸네일을 탭할 때만 일시적으로 선명하게 확인할 수 있습니다.
+          </div>
+        </div>
+      </div>
+
+      <!-- iOS 단축어 연동 -->
+      <div class="card">
+        <h3 class="card-title">아이폰 단축어 자동 연동</h3>
+
+        <div class="field">
+          <div class="field-row">
+            <span>자동 실행 조건</span>
+          </div>
+          <div class="segmented" role="radiogroup" aria-label="단축어 자동 실행 조건">
+            <button type="button" class="seg-btn" data-automode="off">사용 안 함</button>
+            <button type="button" class="seg-btn" data-automode="warn">경고 시만</button>
+            <button type="button" class="seg-btn" data-automode="all">항상</button>
+          </div>
+          <div class="hint">
+            <strong>사용 안 함</strong>은 iOS 단축어 확인 팝업이 전혀 뜨지 않습니다. <strong>경고 시만</strong>은 미부착·들뜸 감지 시에만 호출합니다.
           </div>
         </div>
 
         <div class="field">
           <div class="field-row">
-            <label for="shortcutNameInput">연동할 단축어 이름</label>
+            <label for="shortcutNameInput">단축어 이름</label>
           </div>
           <input id="shortcutNameInput" type="text" placeholder="예: 보안스티커 결과" value="보안스티커 결과">
         </div>
 
         <div class="field">
           <div class="field-row">
-            <span>자동화용 URL (URL 열기에 붙여넣기)</span>
+            <span>미리 알림 전달 제목 형식</span>
+          </div>
+          <div class="segmented two" role="radiogroup" aria-label="단축어 텍스트 형식">
+            <button type="button" class="seg-btn" data-format="detail">상세 리포트</button>
+            <button type="button" class="seg-btn" data-format="simple">기존 단순형</button>
+          </div>
+          <div class="hint">
+            <strong>상세 리포트</strong>는 어느 카메라가 문제인지 수치와 함께 넘깁니다. <strong>기존 단순형</strong>은 기존 단축어처럼 <code>보안스티커</code>(정상 시 <code>정상</code>)만 넘깁니다.
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-row">
+            <span>단축어 연동 즉시 테스트</span>
+          </div>
+          <div class="btn-row">
+            <button id="testShortcutOkBtn" type="button" class="btn-secondary">정상 신호 보내기</button>
+            <button id="testShortcutWarnBtn" type="button" class="btn-secondary">경고 신호 보내기</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-row">
+            <span>자동화용 URL (URL 열기 붙여넣기)</span>
           </div>
           <div class="url-box">
             <div id="urlPreview" class="url-preview"></div>
-            <button id="copyUrlBtn" type="button" class="btn-copy">복사</button>
-          </div>
-          <div class="hint">
-            현재 설정에 맞춘 가장 짧은 주소입니다. Safari 자동화의 <strong>URL 열기</strong>에 그대로 붙여넣으세요.
-          </div>
-        </div>
-
-        <div class="field">
-          <div class="field-row">
-            <span>화면 미리보기 테스트</span>
-          </div>
-          <div class="sim-row">
-            <button id="simOkBtn" type="button" class="btn-ghost">✅ 정상 미리보기</button>
-            <button id="simWarnBtn" type="button" class="btn-ghost">⚠️ 경고 미리보기</button>
-          </div>
-        </div>
-
-        <div class="field">
-          <div class="field-row">
-            <span>💡 1회 초기 설정 안내</span>
-          </div>
-          <div class="hint">
-            1) Safari 주소창 왼쪽 아이콘 → <strong>웹사이트 설정 → 카메라 → 허용</strong>으로 고정하면 매번 팝업이 뜨지 않습니다.<br>
-            2) 공유 버튼 → <strong>홈 화면에 추가</strong>해 두면 앱처럼 1탭으로 무음 검사할 수 있습니다.
+            <button id="copyUrlBtn" type="button" class="btn-secondary">복사</button>
           </div>
         </div>
       </div>
-    </section>
-  </main>
 
-  <video id="video" class="hidden-media" playsinline muted autoplay></video>
-  <canvas id="canvas" class="hidden-media" width="64" height="64"></canvas>
-  <div id="toast" class="toast" role="status"></div>
+      <!-- 시뮬레이션 테스트 -->
+      <div class="card">
+        <h3 class="card-title">화면 미리보기 테스트</h3>
+        <div class="hint">
+          실제 스티커를 떼지 않고 정상·경고·들뜸 화면을 미리 확인할 수 있습니다.
+        </div>
+        <div class="btn-row">
+          <button id="simOkBtn" type="button" class="btn-secondary">정상 상태 미리보기</button>
+          <button id="simWarnBtn" type="button" class="btn-secondary">경고·들뜸 미리보기</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 하단 엄지 고정 액션 바 -->
+  <footer class="dock" aria-label="주요 작업">
+    <div class="dock-inner">
+      <button id="recheckBtn" type="button" class="btn-primary">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+        <span id="recheckBtnLabel">다시 무음 검사</span>
+      </button>
+      <button id="liveToggleBtn" type="button" class="btn-dock-alt">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
+        <span id="liveToggleLabel">실시간 부착</span>
+      </button>
+    </div>
+  </footer>
+
+  <!-- 백그라운드 무음 캡처용 요소 (기존 단축어와 동일한 100px 너비 JPEG 기준) -->
+  <video id="probeVideo" class="hidden-media" playsinline muted autoplay></video>
+  <canvas id="workCanvas" class="hidden-media" width="100" height="75"></canvas>
+  <canvas id="thumbCanvas" class="hidden-media" width="88" height="88"></canvas>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script>
     (function () {
-      const STORAGE_KEY = 'silent_sticker_checker_v1';
-      const DEFAULT_THRESHOLD = 25;
-      const DEFAULT_SHORTCUT = '보안스티커 결과';
+      'use strict';
+
+      const STORAGE_KEY = 'silent_sticker_checker_v2';
+      const LEGACY_KEY = 'silent_sticker_checker_v1';
+      const HISTORY_KEY = 'silent_sticker_history_v1';
+      const LAST_AUTO_KEY = 'silent_sticker_last_auto_v1';
+      const AUTO_COOLDOWN_MS = 180000; // 위치 자동화 GPS 튐 중복 호출 방지 (3분)
+
+      const DEFAULTS = {
+        preset: 'hybrid',          // hybrid | translucent | jpegOnly
+        jpegLimitKB: 4.0,          // 기존 단축어 100px JPEG 파일 크기 상한 (KB)
+        threshold: 25,             // 차광 기준 밝기 (0~255)
+        edgeLimit: 4.5,            // 초점/윤곽선 상한
+        spreadLimit: 24,           // 4분면 가장자리 들뜸 편차 상한
+        allLenses: false,          // 감지된 모든 물리 렌즈 순차 검사 여부
+        privacy: 'blur',           // blur | hidden | warnOnly
+        autoShortcut: false,       // 경고 시 단축어 자동 실행
+        autoOkShortcut: false,     // 정상 시 단축어 자동 실행
+        shortcutName: '보안스티커 결과',
+        okShortcutName: '보안스티커 결과',
+        reportFormat: 'detail'     // detail | simple
+      };
+
+      const PRESET_PROFILES = {
+        hybrid: { label: '정밀 종합', jpegLimitKB: 4.0, threshold: 25, edgeLimit: 4.5, spreadLimit: 24 },
+        translucent: { label: '반투명·컬러', jpegLimitKB: 4.2, threshold: 165, edgeLimit: 3.6, spreadLimit: 28 },
+        jpegOnly: { label: '기존 JPEG', jpegLimitKB: 4.0, threshold: 255, edgeLimit: 99, spreadLimit: 255 }
+      };
 
       const els = {
+        engineSummary: document.getElementById('engineSummary'),
         modePill: document.getElementById('modePill'),
-        statusCard: document.getElementById('statusCard'),
-        statusBadge: document.getElementById('statusBadge'),
-        statusTitle: document.getElementById('statusTitle'),
-        statusDesc: document.getElementById('statusDesc'),
-        timestamp: document.getElementById('timestamp'),
+        modePillText: document.getElementById('modePillText'),
+        tabBtns: Array.from(document.querySelectorAll('.tab-btn')),
+        historyCount: document.getElementById('historyCount'),
+        viewInspect: document.getElementById('viewInspect'),
+        viewHistory: document.getElementById('viewHistory'),
+        viewSettings: document.getElementById('viewSettings'),
+        livePanel: document.getElementById('livePanel'),
+        liveTitleText: document.getElementById('liveTitleText'),
+        liveCloseBtn: document.getElementById('liveCloseBtn'),
+        liveVideo: document.getElementById('liveVideo'),
+        liveVerdict: document.getElementById('liveVerdict'),
+        liveSub: document.getElementById('liveSub'),
+        liveJpeg: document.getElementById('liveJpeg'),
+        liveLuma: document.getElementById('liveLuma'),
+        liveEdge: document.getElementById('liveEdge'),
+        liveSwitchBtn: document.getElementById('liveSwitchBtn'),
+        liveMaskBtn: document.getElementById('liveMaskBtn'),
+        verdictCard: document.getElementById('verdictCard'),
+        verdictIcon: document.getElementById('verdictIcon'),
+        verdictTitle: document.getElementById('verdictTitle'),
+        verdictDesc: document.getElementById('verdictDesc'),
+        verdictTime: document.getElementById('verdictTime'),
         autoBanner: document.getElementById('autoBanner'),
         autoBannerText: document.getElementById('autoBannerText'),
-        shortcutBtn: document.getElementById('shortcutBtn'),
-        frontCard: document.getElementById('frontCard'),
-        frontState: document.getElementById('frontState'),
-        frontVal: document.getElementById('frontVal'),
-        frontBar: document.getElementById('frontBar'),
-        frontThresholdMark: document.getElementById('frontThresholdMark'),
-        backCard: document.getElementById('backCard'),
-        backState: document.getElementById('backState'),
-        backVal: document.getElementById('backVal'),
-        backBar: document.getElementById('backBar'),
-        backThresholdMark: document.getElementById('backThresholdMark'),
-        recheckBtn: document.getElementById('recheckBtn'),
-        settingsToggle: document.getElementById('settingsToggle'),
-        settingsBody: document.getElementById('settingsBody'),
-        toggleArrow: document.getElementById('toggleArrow'),
+        urgentRow: document.getElementById('urgentRow'),
+        urgentLiveBtn: document.getElementById('urgentLiveBtn'),
+        urgentShortcutBtn: document.getElementById('urgentShortcutBtn'),
+        presetBtns: Array.from(document.querySelectorAll('[data-preset]')),
+        lensSectionTitle: document.getElementById('lensSectionTitle'),
+        togglePeekAllBtn: document.getElementById('togglePeekAllBtn'),
+        lensList: document.getElementById('lensList'),
+        historyList: document.getElementById('historyList'),
+        clearHistoryBtn: document.getElementById('clearHistoryBtn'),
+        applyArrivalPresetBtn: document.getElementById('applyArrivalPresetBtn'),
+        allLensSwitch: document.getElementById('allLensSwitch'),
+        jpegSlider: document.getElementById('jpegSlider'),
+        jpegText: document.getElementById('jpegText'),
         thresholdSlider: document.getElementById('thresholdSlider'),
         thresholdText: document.getElementById('thresholdText'),
+        edgeSlider: document.getElementById('edgeSlider'),
+        edgeText: document.getElementById('edgeText'),
         calibrateBtn: document.getElementById('calibrateBtn'),
-        segBtns: Array.from(document.querySelectorAll('.seg-btn')),
+        privacyBtns: Array.from(document.querySelectorAll('[data-privacy]')),
+        autoModeBtns: Array.from(document.querySelectorAll('[data-automode]')),
         shortcutNameInput: document.getElementById('shortcutNameInput'),
+        formatBtns: Array.from(document.querySelectorAll('[data-format]')),
+        testShortcutOkBtn: document.getElementById('testShortcutOkBtn'),
+        testShortcutWarnBtn: document.getElementById('testShortcutWarnBtn'),
         urlPreview: document.getElementById('urlPreview'),
         copyUrlBtn: document.getElementById('copyUrlBtn'),
         simOkBtn: document.getElementById('simOkBtn'),
         simWarnBtn: document.getElementById('simWarnBtn'),
-        video: document.getElementById('video'),
-        canvas: document.getElementById('canvas'),
+        recheckBtn: document.getElementById('recheckBtn'),
+        recheckBtnLabel: document.getElementById('recheckBtnLabel'),
+        liveToggleBtn: document.getElementById('liveToggleBtn'),
+        liveToggleLabel: document.getElementById('liveToggleLabel'),
+        probeVideo: document.getElementById('probeVideo'),
+        workCanvas: document.getElementById('workCanvas'),
+        thumbCanvas: document.getElementById('thumbCanvas'),
         toast: document.getElementById('toast')
       };
 
-      const ctx = els.canvas.getContext('2d', { willReadFrequently: true });
+      const workCtx = els.workCanvas.getContext('2d', { willReadFrequently: true });
+      const thumbCtx = els.thumbCanvas.getContext('2d');
+
+      let activeTab = 'inspect';
       let isRunning = false;
-      let lastFrontVal = null;
-      let lastBackVal = null;
-      let lastFrontErr = null;
-      let lastBackErr = null;
+      let isLastSimulation = false;
       let lastCheckAt = 0;
       let lastElapsedMs = 0;
       let lastReportText = '';
-      let isLastSimulation = false;
+      let lastPrimaryWarnSide = 'environment';
+      let peekAll = false;
       let toastTimer = null;
       let autoTimer = null;
 
-      function clampThreshold(v) {
-        return Math.min(70, Math.max(5, Math.round(Number(v) || DEFAULT_THRESHOLD)));
+      // 검사 대상 렌즈 상태 배열
+      let lenses = [
+        { id: 'front', label: '전면 카메라', sub: '셀피 렌즈', facingMode: 'user', deviceId: null, state: 'idle', metrics: null, verdict: null, thumbUrl: null, revealed: false, error: null },
+        { id: 'back', label: '후면 카메라', sub: '기본 광각 렌즈', facingMode: 'environment', deviceId: null, state: 'idle', metrics: null, verdict: null, thumbUrl: null, revealed: false, error: null }
+      ];
+
+      // 실시간 부착 도우미 상태
+      const liveState = {
+        active: false,
+        facingMode: 'environment',
+        deviceId: null,
+        label: '후면 카메라',
+        stream: null,
+        rafId: null,
+        lastTick: 0,
+        prevFrame: null,
+        okSince: 0,
+        masked: true,
+        wakeLock: null
+      };
+
+      // 수치 범위 보정
+      function clampJpegKB(v) {
+        const n = Number(v);
+        if (!Number.isFinite(n)) return DEFAULTS.jpegLimitKB;
+        return Math.min(10, Math.max(1.5, Math.round(n * 2) / 2));
       }
 
+      function clampThreshold(v) {
+        return Math.min(90, Math.max(5, Math.round(Number(v) || DEFAULTS.threshold)));
+      }
+
+      function clampEdge(v) {
+        const n = Number(v);
+        if (!Number.isFinite(n)) return DEFAULTS.edgeLimit;
+        return Math.min(15, Math.max(1.5, Math.round(n * 2) / 2));
+      }
+
+      // 설정 불러오기 (v1 저장값 + 기존 URL 파라미터 100% 하위 호환)
       function loadSettings() {
-        const defaults = {
-          threshold: DEFAULT_THRESHOLD,
-          autoShortcut: false,
-          shortcutName: DEFAULT_SHORTCUT,
-          autoOkShortcut: false,
-          okShortcutName: DEFAULT_SHORTCUT
-        };
         let saved = {};
         try {
-          const raw = localStorage.getItem(STORAGE_KEY);
+          const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_KEY);
           if (raw) saved = JSON.parse(raw);
         } catch (e) {
           saved = {};
@@ -754,21 +1742,43 @@
 
         const params = new URLSearchParams(window.location.search);
         const autoParam = params.get('auto');
+        const presetParam = params.get('preset');
         const shortcutParam = params.get('shortcut');
         const okShortcutParam = params.get('okShortcut');
+        const formatParam = params.get('format');
+
+        const normalizePreset = (p) => {
+          if (p === 'hybrid' || p === 'translucent' || p === 'jpegOnly') return p;
+          if (p === 'opaque' || p === 'custom') return 'hybrid';
+          return null;
+        };
+        const preset = normalizePreset(presetParam) || normalizePreset(saved.preset) || DEFAULTS.preset;
 
         const merged = {
-          threshold: clampThreshold(params.get('threshold') || saved.threshold || defaults.threshold),
+          preset: preset,
+          jpegLimitKB: clampJpegKB(params.get('jpeg') || saved.jpegLimitKB || DEFAULTS.jpegLimitKB),
+          threshold: clampThreshold(params.get('threshold') || saved.threshold || DEFAULTS.threshold),
+          edgeLimit: clampEdge(params.get('edge') || saved.edgeLimit || DEFAULTS.edgeLimit),
+          spreadLimit: Number(saved.spreadLimit) || DEFAULTS.spreadLimit,
+          allLenses: params.has('allLens')
+            ? params.get('allLens') === '1'
+            : (typeof saved.allLenses === 'boolean' ? saved.allLenses : DEFAULTS.allLenses),
+          privacy: (saved.privacy === 'blur' || saved.privacy === 'hidden' || saved.privacy === 'warnOnly')
+            ? saved.privacy
+            : DEFAULTS.privacy,
           autoShortcut: params.has('auto')
             ? (autoParam === '1' || autoParam === 'all')
-            : (typeof saved.autoShortcut === 'boolean' ? saved.autoShortcut : defaults.autoShortcut),
-          shortcutName: shortcutParam || saved.shortcutName || defaults.shortcutName,
+            : (typeof saved.autoShortcut === 'boolean' ? saved.autoShortcut : DEFAULTS.autoShortcut),
           autoOkShortcut: params.has('autoOk')
             ? params.get('autoOk') === '1'
             : (params.has('auto')
                 ? autoParam === 'all'
-                : (typeof saved.autoOkShortcut === 'boolean' ? saved.autoOkShortcut : defaults.autoOkShortcut)),
-          okShortcutName: okShortcutParam || shortcutParam || saved.okShortcutName || saved.shortcutName || defaults.okShortcutName
+                : (typeof saved.autoOkShortcut === 'boolean' ? saved.autoOkShortcut : DEFAULTS.autoOkShortcut)),
+          shortcutName: shortcutParam || saved.shortcutName || DEFAULTS.shortcutName,
+          okShortcutName: okShortcutParam || shortcutParam || saved.okShortcutName || saved.shortcutName || DEFAULTS.okShortcutName,
+          reportFormat: (formatParam === 'simple' || formatParam === 'detail')
+            ? formatParam
+            : ((saved.reportFormat === 'simple' || saved.reportFormat === 'detail') ? saved.reportFormat : DEFAULTS.reportFormat)
         };
 
         return merged;
@@ -776,12 +1786,54 @@
 
       const settings = loadSettings();
 
+      function saveSettings() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
+        } catch (e) {}
+      }
+
       function getAutoMode() {
         if (settings.autoShortcut && settings.autoOkShortcut) return 'all';
         if (settings.autoShortcut) return 'warn';
         return 'off';
       }
 
+      // 현재 프리셋에 따른 실효 판정 임계치 계산
+      function getActiveCriteria() {
+        if (settings.preset === 'jpegOnly') {
+          return {
+            mode: 'jpegOnly',
+            jpegMax: settings.jpegLimitKB,
+            lumaMax: 255,
+            edgeMax: 99,
+            spreadMax: 255,
+            stdMax: 255,
+            motionMax: 99
+          };
+        }
+        if (settings.preset === 'translucent') {
+          return {
+            mode: 'translucent',
+            jpegMax: Math.max(settings.jpegLimitKB, 4.2),
+            lumaMax: 165,
+            edgeMax: Math.min(settings.edgeLimit, 4.0),
+            spreadMax: 28,
+            stdMax: 14,
+            motionMax: 4.0
+          };
+        }
+        return {
+          mode: 'hybrid',
+          jpegMax: settings.jpegLimitKB,
+          lumaMax: settings.threshold,
+          edgeMax: settings.edgeLimit,
+          spreadMax: settings.spreadLimit,
+          stdMax: 18,
+          motionMax: 4.5
+        };
+      }
+
+      // 자동화용 최단 URL 생성
       function buildAutomationUrl() {
         const base = window.location.href.split('?')[0].split('#')[0];
         const params = new URLSearchParams();
@@ -789,57 +1841,161 @@
         if (mode === 'warn') params.set('auto', '1');
         else if (mode === 'all') params.set('auto', 'all');
 
-        if (settings.threshold !== DEFAULT_THRESHOLD) {
-          params.set('threshold', String(settings.threshold));
-        }
+        if (settings.preset !== DEFAULTS.preset) params.set('preset', settings.preset);
+        if (settings.jpegLimitKB !== DEFAULTS.jpegLimitKB) params.set('jpeg', String(settings.jpegLimitKB));
+        if (settings.threshold !== DEFAULTS.threshold) params.set('threshold', String(settings.threshold));
+        if (settings.edgeLimit !== DEFAULTS.edgeLimit) params.set('edge', String(settings.edgeLimit));
+        if (settings.allLenses) params.set('allLens', '1');
+        if (settings.reportFormat !== DEFAULTS.reportFormat) params.set('format', settings.reportFormat);
+
         const name = (settings.shortcutName || '').trim();
-        if (name && name !== DEFAULT_SHORTCUT) {
-          params.set('shortcut', name);
-        }
+        if (name && name !== DEFAULTS.shortcutName) params.set('shortcut', name);
+
         const qs = params.toString();
         return qs ? (base + '?' + qs) : base;
       }
 
-      function saveSettings() {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
-        } catch (e) {
-          // Ignore storage restrictions
+      // SVG 아이콘 안전 생성 유틸 (innerHTML 미사용)
+      function createSvgIcon(kind, cls) {
+        const ns = 'http://www.w3.org/2000/svg';
+        const svg = document.createElementNS(ns, 'svg');
+        svg.setAttribute('viewBox', '0 0 24 24');
+        svg.setAttribute('fill', 'none');
+        svg.setAttribute('stroke', 'currentColor');
+        svg.setAttribute('stroke-width', '2');
+        svg.setAttribute('stroke-linecap', 'round');
+        svg.setAttribute('stroke-linejoin', 'round');
+        svg.setAttribute('aria-hidden', 'true');
+        if (cls) svg.setAttribute('class', cls);
+
+        const add = (tag, attrs) => {
+          const el = document.createElementNS(ns, tag);
+          Object.keys(attrs).forEach((k) => el.setAttribute(k, attrs[k]));
+          svg.appendChild(el);
+        };
+
+        if (kind === 'ok') {
+          add('path', { d: 'M12 3l7 3v5.5c0 4.9-3.1 8.6-7 9.5-3.9-.9-7-4.6-7-9.5V6l7-3z' });
+          add('path', { d: 'M9 12.2l2.1 2.1 4-4.1' });
+        } else if (kind === 'warn') {
+          add('path', { d: 'M10.3 3.9L1.8 18.5a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z' });
+          add('line', { x1: '12', y1: '9', x2: '12', y2: '13.5' });
+          add('line', { x1: '12', y1: '17', x2: '12.01', y2: '17' });
+        } else if (kind === 'caution') {
+          add('circle', { cx: '12', cy: '12', r: '9' });
+          add('line', { x1: '12', y1: '8', x2: '12', y2: '12.5' });
+          add('line', { x1: '12', y1: '16', x2: '12.01', y2: '16' });
+        } else if (kind === 'spinner') {
+          add('path', { d: 'M21 12a9 9 0 1 1-6.2-8.56' });
+        } else if (kind === 'refresh') {
+          add('path', { d: 'M21 12a9 9 0 1 1-2.64-6.36' });
+          add('path', { d: 'M21 3v6h-6' });
+        } else if (kind === 'eye') {
+          add('path', { d: 'M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z' });
+          add('circle', { cx: '12', cy: '12', r: '3' });
+        } else if (kind === 'eyeOff') {
+          add('path', { d: 'M17.9 17.9A10.9 10.9 0 0 1 12 19c-6.5 0-10-7-10-7a18.5 18.5 0 0 1 5.1-5.9' });
+          add('path', { d: 'M9.9 5.1A10.7 10.7 0 0 1 12 5c6.5 0 10 7 10 7a18.3 18.3 0 0 1-2.2 3.2' });
+          add('line', { x1: '2', y1: '2', x2: '22', y2: '22' });
+        } else if (kind === 'camera') {
+          add('path', { d: 'M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z' });
+          add('circle', { cx: '12', cy: '13', r: '4' });
         }
+        return svg;
       }
 
-      function updateThresholdMarkers() {
-        const pct = Math.min(98, Math.max(2, (settings.threshold / 255) * 100));
-        els.frontThresholdMark.style.left = pct + '%';
-        els.backThresholdMark.style.left = pct + '%';
-      }
-
-      function syncSettingsUI() {
-        els.thresholdSlider.value = String(settings.threshold);
-        els.thresholdText.textContent = settings.threshold + ' / 255';
-        els.shortcutNameInput.value = settings.shortcutName;
-        updateThresholdMarkers();
-
-        const mode = getAutoMode();
-        els.segBtns.forEach((btn) => {
-          btn.classList.toggle('active', btn.dataset.mode === mode);
-        });
-        els.modePill.textContent = mode === 'all'
-          ? '자동 연동 · 항상'
-          : (mode === 'warn' ? '자동 연동 · 경고' : '무음 모드');
-
-        els.urlPreview.textContent = buildAutomationUrl();
-      }
-
+      // 토스트 안내
       function showToast(msg) {
         els.toast.textContent = msg;
         els.toast.classList.add('show');
         clearTimeout(toastTimer);
         toastTimer = setTimeout(() => {
           els.toast.classList.remove('show');
-        }, 2200);
+        }, 2300);
       }
 
+      function formatClock(dateObj) {
+        const d = dateObj || new Date();
+        return d.toLocaleTimeString('ko-KR', {
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit'
+        });
+      }
+
+      function formatShortDate(ts) {
+        const d = new Date(ts);
+        const month = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return month + '/' + day + ' ' + formatClock(d);
+      }
+
+      // 검사 기록 관리
+      function loadHistory() {
+        try {
+          const raw = localStorage.getItem(HISTORY_KEY);
+          const arr = raw ? JSON.parse(raw) : [];
+          return Array.isArray(arr) ? arr : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveHistory(list) {
+        try {
+          localStorage.setItem(HISTORY_KEY, JSON.stringify(list.slice(0, 20)));
+        } catch (e) {}
+      }
+
+      function appendHistory(entry) {
+        const list = loadHistory();
+        list.unshift(entry);
+        saveHistory(list);
+        renderHistory();
+      }
+
+      function renderHistory() {
+        const list = loadHistory();
+        els.historyCount.textContent = String(list.length);
+        els.historyList.replaceChildren();
+
+        if (list.length === 0) {
+          const empty = document.createElement('div');
+          empty.className = 'empty-state';
+          empty.textContent = '아직 저장된 검사 기록이 없습니다. 무음 검사를 실행하면 시각과 렌즈별 판정 결과가 자동으로 기록됩니다.';
+          els.historyList.appendChild(empty);
+          return;
+        }
+
+        list.forEach((item) => {
+          const row = document.createElement('div');
+          row.className = 'history-item';
+
+          const left = document.createElement('div');
+          left.className = 'history-left';
+
+          const title = document.createElement('div');
+          title.className = 'history-title';
+          title.textContent = item.title;
+
+          const meta = document.createElement('div');
+          meta.className = 'history-meta';
+          meta.textContent = formatShortDate(item.ts) + ' · ' + item.summary;
+
+          left.appendChild(title);
+          left.appendChild(meta);
+
+          const chip = document.createElement('span');
+          chip.className = 'status-chip ' + (item.level || '');
+          chip.textContent = item.badge || '완료';
+
+          row.appendChild(left);
+          row.appendChild(chip);
+          els.historyList.appendChild(row);
+        });
+      }
+
+      // 단축어 자동 실행 제어
       function cancelAutoShortcut(showNotice) {
         if (autoTimer) {
           clearTimeout(autoTimer);
@@ -849,12 +2005,35 @@
         }
       }
 
-      function scheduleAutoShortcut(shortcutName, summaryText, delayMs) {
+      function canAutoTriggerNow(kind) {
+        try {
+          const raw = localStorage.getItem(LAST_AUTO_KEY);
+          if (!raw) return true;
+          const prev = JSON.parse(raw);
+          if (prev && prev.kind === kind && (Date.now() - Number(prev.ts || 0)) < AUTO_COOLDOWN_MS) {
+            return false;
+          }
+        } catch (e) {}
+        return true;
+      }
+
+      function markAutoTriggered(kind) {
+        try {
+          localStorage.setItem(LAST_AUTO_KEY, JSON.stringify({ kind: kind, ts: Date.now() }));
+        } catch (e) {}
+      }
+
+      function scheduleAutoShortcut(shortcutName, summaryText, delayMs, kind) {
         cancelAutoShortcut(false);
         const name = (shortcutName || '').trim();
         if (!name) return;
-        // 설정 패널이 열려 있으면 편집을 방해하지 않도록 자동 이동 보류
-        if (els.settingsBody.classList.contains('open')) return;
+        if (activeTab !== 'inspect' || liveState.active) return;
+
+        // 위치 도착 자동화가 GPS 튐으로 3분 내 재실행된 경우 중복 미리 알림 도배 방지
+        if (kind && !canAutoTriggerNow(kind)) {
+          showToast('3분 이내 이미 단축어를 실행해 중복 호출을 건너뛰었습니다.');
+          return;
+        }
 
         const sec = (delayMs / 1000).toFixed(1);
         els.autoBannerText.textContent = sec + "초 후 '" + name + "' 실행 · 탭하여 취소";
@@ -862,170 +2041,18 @@
         autoTimer = setTimeout(() => {
           autoTimer = null;
           els.autoBanner.classList.remove('visible');
+          if (kind) markAutoTriggered(kind);
           triggerShortcut(name, summaryText);
         }, delayMs);
       }
 
-      function formatNow() {
-        const now = new Date();
-        return now.toLocaleTimeString('ko-KR', {
-          hour: '2-digit',
-          minute: '2-digit',
-          second: '2-digit'
-        });
-      }
-
-      function setOverallStatus(type, badge, title, desc, elapsedMs) {
-        els.statusCard.className = 'status-card' + (type ? ' ' + type : '');
-        if (badge === 'spinner') {
-          const sp = document.createElement('div');
-          sp.className = 'spinner';
-          sp.setAttribute('aria-hidden', 'true');
-          els.statusBadge.replaceChildren(sp);
-        } else {
-          els.statusBadge.textContent = badge;
-        }
-        els.statusTitle.textContent = title;
-        els.statusDesc.textContent = desc;
-        const secText = elapsedMs ? (' · ' + (elapsedMs / 1000).toFixed(1) + '초') : '';
-        els.timestamp.textContent = '확인 시각: ' + formatNow() + secText;
-      }
-
-      function updateCamCard(side, value, threshold, statusText) {
-        const card = side === 'front' ? els.frontCard : els.backCard;
-        const stateEl = side === 'front' ? els.frontState : els.backState;
-        const valEl = side === 'front' ? els.frontVal : els.backVal;
-        const barEl = side === 'front' ? els.frontBar : els.backBar;
-
-        if (statusText) {
-          card.className = 'cam-card';
-          stateEl.className = 'cam-state';
-          stateEl.textContent = statusText;
-          valEl.textContent = '--';
-          barEl.className = 'bar-fill';
-          barEl.style.width = '0%';
-          return;
-        }
-
-        if (value === null) {
-          card.className = 'cam-card';
-          stateEl.className = 'cam-state';
-          stateEl.textContent = '측정 중';
-          valEl.textContent = '...';
-          barEl.className = 'bar-fill';
-          barEl.style.width = '20%';
-          return;
-        }
-
-        const isCovered = value <= threshold;
-        const pct = Math.min(100, Math.max(4, Math.round((value / 255) * 100)));
-        card.className = 'cam-card ' + (isCovered ? 'ok' : 'warn');
-        stateEl.className = 'cam-state ' + (isCovered ? 'ok' : 'warn');
-        stateEl.textContent = isCovered ? '부착됨' : '미부착 의심';
-        valEl.textContent = value.toFixed(1);
-        barEl.className = 'bar-fill ' + (isCovered ? 'ok' : 'warn');
-        barEl.style.width = pct + '%';
-      }
-
-      function sleep(ms) {
-        return new Promise((resolve) => setTimeout(resolve, ms));
-      }
-
-      async function stopStream(stream) {
-        if (!stream) return;
-        stream.getTracks().forEach((track) => {
-          try { track.stop(); } catch (e) {}
-        });
-        els.video.srcObject = null;
-      }
-
-      async function openCameraStream(facingMode) {
-        try {
-          return await navigator.mediaDevices.getUserMedia({
-            video: {
-              facingMode: { exact: facingMode },
-              width: { ideal: 320 },
-              height: { ideal: 240 }
-            },
-            audio: false
-          });
-        } catch (err) {
-          if (err && (err.name === 'OverconstrainedError' || err.name === 'NotFoundError')) {
-            return await navigator.mediaDevices.getUserMedia({
-              video: {
-                facingMode: facingMode,
-                width: { ideal: 320 },
-                height: { ideal: 240 }
-              },
-              audio: false
-            });
-          }
-          throw err;
-        }
-      }
-
-      // 중앙 50% 영역의 평균 휘도(0~255)를 계산합니다.
-      function sampleCenterLuma() {
-        const w = els.canvas.width;
-        const h = els.canvas.height;
-        const vw = els.video.videoWidth || w;
-        const vh = els.video.videoHeight || h;
-        const sx = Math.floor(vw * 0.25);
-        const sy = Math.floor(vh * 0.25);
-        const sw = Math.max(1, Math.floor(vw * 0.5));
-        const sh = Math.max(1, Math.floor(vh * 0.5));
-        ctx.drawImage(els.video, sx, sy, sw, sh, 0, 0, w, h);
-        const data = ctx.getImageData(0, 0, w, h).data;
-
-        let totalLuma = 0;
-        const pixelCount = data.length / 4;
-        for (let i = 0; i < data.length; i += 4) {
-          totalLuma += 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
-        }
-        return totalLuma / pixelCount;
-      }
-
-      async function measureCameraBrightness(facingMode) {
-        let stream = null;
-        try {
-          stream = await openCameraStream(facingMode);
-          els.video.srcObject = stream;
-
-          await new Promise((resolve, reject) => {
-            const timer = setTimeout(() => resolve(), 1400);
-            const done = () => {
-              clearTimeout(timer);
-              resolve();
-            };
-            els.video.onloadeddata = done;
-            els.video.onerror = (e) => {
-              clearTimeout(timer);
-              reject(e);
-            };
-            els.video.play().catch(() => {});
-          });
-
-          // iOS 자동 노출 안정화 대기 (기존 420ms → 220ms 단축)
-          await sleep(220);
-          let luma = sampleCenterLuma();
-          // 첫 프레임이 아직 초기화되지 않아 완전 검정(0)으로 잡히는 현상 방지
-          if (luma < 0.5) {
-            await sleep(160);
-            luma = sampleCenterLuma();
-          }
-          return luma;
-        } finally {
-          await stopStream(stream);
-        }
-      }
-
+      // iOS shortcuts:// 스킴 안전 호출 (%20 인코딩 보장)
       function triggerShortcut(shortcutName, summaryText) {
         const name = (shortcutName || '').trim();
         if (!name) {
-          showToast('단축어 이름을 설정해 주세요.');
+          showToast('설정 탭에서 단축어 이름을 입력해 주세요.');
           return;
         }
-        // iOS shortcuts:// 스킴은 공백을 '+'가 아닌 '%20'으로 인코딩해야 합니다.
         const rawUrl =
           'shortcuts://run-shortcut?name=' +
           encodeURIComponent(name) +
@@ -1039,187 +2066,825 @@
         link.click();
       }
 
+      // 광학 프레임 정밀 분석 (밝기 · 표준편차 · 윤곽선 구배 · 4분면 들뜸 · 프레임 변화량)
+      function analyzeFrame(videoEl, prevGray) {
+        const w = els.workCanvas.width;
+        const h = els.workCanvas.height;
+        const vw = videoEl.videoWidth || w;
+        const vh = videoEl.videoHeight || h;
+
+        // 전체 프레임 분석(가장자리 들뜸 포착) + 중앙 ROI 분석 병행
+        workCtx.drawImage(videoEl, 0, 0, vw, vh, 0, 0, w, h);
+        const data = workCtx.getImageData(0, 0, w, h).data;
+        const gray = new Float32Array(w * h);
+
+        for (let i = 0, p = 0; i < data.length; i += 4, p++) {
+          gray[p] = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
+        }
+
+        // 중앙 60% 영역: 평균 밝기, 표준편차, 윤곽선(인접 픽셀 구배)
+        const x0 = Math.floor(w * 0.2);
+        const x1 = Math.ceil(w * 0.8);
+        const y0 = Math.floor(h * 0.2);
+        const y1 = Math.ceil(h * 0.8);
+
+        let sum = 0;
+        let sumSq = 0;
+        let count = 0;
+        let edgeSum = 0;
+        let edgeCount = 0;
+
+        for (let y = y0; y < y1; y++) {
+          const rowOff = y * w;
+          for (let x = x0; x < x1; x++) {
+            const v = gray[rowOff + x];
+            sum += v;
+            sumSq += v * v;
+            count++;
+            if (x + 1 < x1 && y + 1 < y1) {
+              const gx = Math.abs(gray[rowOff + x + 1] - v);
+              const gy = Math.abs(gray[rowOff + w + x] - v);
+              edgeSum += (gx + gy) * 0.5;
+              edgeCount++;
+            }
+          }
+        }
+
+        const luma = count ? sum / count : 0;
+        const variance = count ? Math.max(0, (sumSq / count) - luma * luma) : 0;
+        const std = Math.sqrt(variance);
+        const edge = edgeCount ? edgeSum / edgeCount : 0;
+
+        // 4분면(좌상·우상·좌하·우하) 밝기 편차로 스티커 가장자리 들뜸/부분 노출 탐지
+        const halfW = Math.floor(w / 2);
+        const halfH = Math.floor(h / 2);
+        const qSums = [0, 0, 0, 0];
+        const qCounts = [0, 0, 0, 0];
+        for (let y = 0; y < h; y++) {
+          const qy = y < halfH ? 0 : 2;
+          const rowOff = y * w;
+          for (let x = 0; x < w; x++) {
+            const q = qy + (x < halfW ? 0 : 1);
+            qSums[q] += gray[rowOff + x];
+            qCounts[q]++;
+          }
+        }
+        const qMeans = qSums.map((s, i) => (qCounts[i] ? s / qCounts[i] : 0));
+        const maxQ = Math.max.apply(null, qMeans);
+        const minQ = Math.min.apply(null, qMeans);
+        const quadSpread = maxQ - minQ;
+
+        // 연속 프레임 변화량 (어두운 환경에서 렌즈가 실제 외부를 보고 움직이는지 감지)
+        let motion = 0;
+        if (prevGray && prevGray.length === gray.length) {
+          let diffSum = 0;
+          for (let i = 0; i < gray.length; i += 2) {
+            diffSum += Math.abs(gray[i] - prevGray[i]);
+          }
+          motion = diffSum / (gray.length / 2);
+        }
+
+        // 기존 단축어와 동일한 100px JPEG 압축 크기(KB) 무음 산출
+        let jpegKB = 0;
+        try {
+          const dataUrl = els.workCanvas.toDataURL('image/jpeg', 0.85);
+          const commaIdx = dataUrl.indexOf(',');
+          const b64Len = commaIdx >= 0 ? (dataUrl.length - commaIdx - 1) : 0;
+          jpegKB = ((b64Len * 3) / 4) / 1024;
+        } catch (e) {
+          jpegKB = 0;
+        }
+
+        return {
+          metrics: {
+            jpegKB: jpegKB,
+            luma: luma,
+            std: std,
+            edge: edge,
+            quadSpread: quadSpread,
+            motion: motion
+          },
+          gray: gray
+        };
+      }
+
+      // 저해상도 메모리 전용 스냅샷 생성 (파일/서버 저장 안 함)
+      function captureThumbDataUrl(videoEl) {
+        try {
+          const tw = els.thumbCanvas.width;
+          const th = els.thumbCanvas.height;
+          const vw = videoEl.videoWidth || tw;
+          const vh = videoEl.videoHeight || th;
+          const side = Math.min(vw, vh);
+          const sx = Math.floor((vw - side) / 2);
+          const sy = Math.floor((vh - side) / 2);
+          thumbCtx.drawImage(videoEl, sx, sy, side, side, 0, 0, tw, th);
+          return els.thumbCanvas.toDataURL('image/jpeg', 0.65);
+        } catch (e) {
+          return null;
+        }
+      }
+
+      // JPEG 압축 크기 + 광학 4중 지표 기반 단일 렌즈 판정 엔진
+      function classifyLens(m) {
+        const c = getActiveCriteria();
+        const jpeg = typeof m.jpegKB === 'number' ? m.jpegKB : 0;
+
+        // 1) 기존 단축어 호환 모드 (100px JPEG 파일 크기 단독 판정)
+        if (c.mode === 'jpegOnly') {
+          if (jpeg > c.jpegMax) {
+            return {
+              level: 'warn',
+              code: 'OPEN',
+              badge: '미부착 경고',
+              note: 'JPEG 크기(' + jpeg.toFixed(1) + ' KB)가 기준(' + c.jpegMax.toFixed(1) + ' KB)을 초과했습니다.'
+            };
+          }
+          return {
+            level: 'ok',
+            code: 'OK_JPEG',
+            badge: '부착됨',
+            note: 'JPEG 압축 크기(' + jpeg.toFixed(1) + ' KB)가 기준(' + c.jpegMax.toFixed(1) + ' KB) 이하입니다.'
+          };
+        }
+
+        // 2) 반투명·컬러 스티커 모드 (빛 투과 허용, JPEG·윤곽선·균일도 중심)
+        if (c.mode === 'translucent') {
+          if (jpeg > c.jpegMax || m.edge > c.edgeMax || m.std > c.stdMax || m.luma > c.lumaMax) {
+            return {
+              level: 'warn',
+              code: 'OPEN',
+              badge: '미부착 경고',
+              note: jpeg > c.jpegMax
+                ? 'JPEG 크기(' + jpeg.toFixed(1) + ' KB)와 윤곽선이 높아 스티커 미부착으로 판정했습니다.'
+                : '렌즈에 선명한 윤곽선(' + m.edge.toFixed(1) + ')이나 외부 빛이 감지되었습니다.'
+            };
+          }
+          if (m.quadSpread > c.spreadMax) {
+            return {
+              level: 'caution',
+              code: 'PEEL',
+              badge: '들뜸 의심',
+              note: '가장자리 밝기 편차(' + m.quadSpread.toFixed(0) + ')가 큽니다. 스티커 테두리가 들떴는지 확인하세요.'
+            };
+          }
+          return {
+            level: 'ok',
+            code: 'OK_DIFFUSE',
+            badge: '부착됨',
+            note: m.luma > 35
+              ? '빛 투과는 있으나 JPEG(' + jpeg.toFixed(1) + ' KB)·윤곽선이 차단되어 정상 부착입니다.'
+              : 'JPEG(' + jpeg.toFixed(1) + ' KB)와 광학 지표 모두 안정적으로 차단되었습니다.'
+          };
+        }
+
+        // 3) 정밀 종합 모드 (기존 단축어 JPEG 크기 + 밝기 + 윤곽선 + 들뜸 4중 검증)
+        if (m.luma > c.lumaMax) {
+          if (jpeg <= c.jpegMax && m.edge < 2.2 && m.std < 9 && m.luma < 140) {
+            return {
+              level: 'warn',
+              code: 'BRIGHT_FLAT',
+              badge: '빛 투과·확인',
+              note: '밝기(' + m.luma.toFixed(1) + ')는 높지만 JPEG(' + jpeg.toFixed(1) + ' KB)가 낮습니다. 반투명 스티커라면 [반투명·컬러]를 선택하세요.'
+            };
+          }
+          return {
+            level: 'warn',
+            code: 'OPEN',
+            badge: '미부착 경고',
+            note: '밝기(' + m.luma.toFixed(1) + ')·JPEG(' + jpeg.toFixed(1) + ' KB)가 보안 기준을 초과했습니다.'
+          };
+        }
+
+        if (jpeg > c.jpegMax) {
+          return {
+            level: 'warn',
+            code: 'OPEN_JPEG',
+            badge: '미부착 경고',
+            note: '화면은 어둡지만 JPEG 크기(' + jpeg.toFixed(1) + ' KB)가 기준(' + c.jpegMax.toFixed(1) + ' KB)을 넘어 미부착이 의심됩니다.'
+          };
+        }
+
+        if (m.edge > c.edgeMax || m.motion > c.motionMax) {
+          return {
+            level: 'caution',
+            code: 'DARK_OPEN',
+            badge: '어두움 주의',
+            note: '화면은 어둡지만 사물 윤곽선(' + m.edge.toFixed(1) + ')이 감지됩니다. 어두운 곳에서 미부착 상태일 수 있습니다.'
+          };
+        }
+
+        if (m.quadSpread > c.spreadMax) {
+          return {
+            level: 'caution',
+            code: 'PEEL',
+            badge: '들뜸 의심',
+            note: '가장자리 밝기 편차(' + m.quadSpread.toFixed(0) + ')가 큽니다. 스티커가 반만 붙었거나 들떴는지 눌러 확인하세요.'
+          };
+        }
+
+        return {
+          level: 'ok',
+          code: 'OK',
+          badge: '부착됨',
+          note: 'JPEG(' + jpeg.toFixed(1) + ' KB)·차광·초점 차단 지표가 모두 정상 범위입니다.'
+        };
+      }
+
+      // 카메라 스트림 유틸
+      function sleep(ms) {
+        return new Promise((resolve) => setTimeout(resolve, ms));
+      }
+
+      async function stopMediaStream(stream, videoEl) {
+        if (stream) {
+          stream.getTracks().forEach((track) => {
+            try { track.stop(); } catch (e) {}
+          });
+        }
+        if (videoEl) {
+          videoEl.srcObject = null;
+        }
+      }
+
+      async function openLensStream(lens) {
+        const videoBase = { width: { ideal: 320 }, height: { ideal: 240 } };
+        if (lens.deviceId) {
+          try {
+            return await navigator.mediaDevices.getUserMedia({
+              video: Object.assign({ deviceId: { exact: lens.deviceId } }, videoBase),
+              audio: false
+            });
+          } catch (e) {
+            // deviceId 실패 시 facingMode로 폴백
+          }
+        }
+        try {
+          return await navigator.mediaDevices.getUserMedia({
+            video: Object.assign({ facingMode: { exact: lens.facingMode } }, videoBase),
+            audio: false
+          });
+        } catch (err) {
+          if (err && (err.name === 'OverconstrainedError' || err.name === 'NotFoundError')) {
+            return await navigator.mediaDevices.getUserMedia({
+              video: Object.assign({ facingMode: lens.facingMode }, videoBase),
+              audio: false
+            });
+          }
+          throw err;
+        }
+      }
+
+      // 동적 노출 안정화 대기 후 정밀 2프레임 측정
+      async function probeSingleLens(lens) {
+        let stream = null;
+        try {
+          stream = await openLensStream(lens);
+          els.probeVideo.srcObject = stream;
+
+          await new Promise((resolve, reject) => {
+            const timeout = setTimeout(resolve, 1400);
+            const done = () => {
+              clearTimeout(timeout);
+              resolve();
+            };
+            els.probeVideo.onloadeddata = done;
+            els.probeVideo.onerror = (e) => {
+              clearTimeout(timeout);
+              reject(e);
+            };
+            els.probeVideo.play().catch(() => {});
+          });
+
+          // 최소 190ms ~ 최대 780ms 동안 프레임 안정화 추적 (주머니에서 막 꺼낸 직후 오판 방지)
+          const start = performance.now();
+          let prev = null;
+          let latest = null;
+          let stableCount = 0;
+
+          while (performance.now() - start < 780) {
+            await sleep(80);
+            if (els.probeVideo.readyState < 2) continue;
+            const res = analyzeFrame(els.probeVideo, prev ? prev.gray : null);
+            const elapsed = performance.now() - start;
+
+            // 첫 검정 버퍼(센서 미초기화) 또는 주머니에서 막 꺼내 노출 급변 중인 프레임 스킵
+            if (elapsed < 320 && res.metrics.luma < 0.35 && res.metrics.edge < 0.08) {
+              prev = res;
+              continue;
+            }
+
+            if (prev && Math.abs(res.metrics.luma - prev.metrics.luma) < 2.0 && res.metrics.motion < 3.5) {
+              stableCount++;
+            } else {
+              stableCount = 0;
+            }
+
+            prev = res;
+            latest = res;
+            if (elapsed >= 210 && stableCount >= 1) break;
+          }
+
+          if (!latest) {
+            latest = analyzeFrame(els.probeVideo, null);
+          }
+
+          const thumbUrl = captureThumbDataUrl(els.probeVideo);
+          return {
+            metrics: latest.metrics,
+            thumbUrl: thumbUrl
+          };
+        } finally {
+          await stopMediaStream(stream, els.probeVideo);
+        }
+      }
+
+      // 감지된 물리 렌즈 목록 탐색 (권한 허용 후 라벨이 채워짐)
+      async function discoverLensesIfNeeded() {
+        if (!settings.allLenses || !navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) {
+          // 빠른 모드: 전면 + 기본 후면 2개 유지
+          if (lenses.length !== 2 || lenses[0].id !== 'front' || lenses[1].id !== 'back') {
+            lenses = [
+              { id: 'front', label: '전면 카메라', sub: '셀피 렌즈', facingMode: 'user', deviceId: null, state: 'idle', metrics: null, verdict: null, thumbUrl: null, revealed: false, error: null },
+              { id: 'back', label: '후면 카메라', sub: '기본 광각 렌즈', facingMode: 'environment', deviceId: null, state: 'idle', metrics: null, verdict: null, thumbUrl: null, revealed: false, error: null }
+            ];
+          }
+          return;
+        }
+
+        try {
+          const devs = await navigator.mediaDevices.enumerateDevices();
+          const videoInputs = devs.filter((d) => d.kind === 'videoinput' && d.deviceId);
+          if (videoInputs.length < 2) return;
+
+          const existingMap = new Map(lenses.map((l) => [l.id, l]));
+          const next = [];
+          let backIndex = 0;
+          let frontIndex = 0;
+
+          videoInputs.forEach((dev, idx) => {
+            const raw = (dev.label || '').trim();
+            const lower = raw.toLowerCase();
+            // iOS의 듀얼/트리플 가상 합성 카메라는 물리 개별 렌즈와 중복되므로 제외 가능하면 제외
+            if (lower.includes('dual') || lower.includes('triple')) return;
+
+            const isFront = lower.includes('front') || lower.includes('전면') || lower.includes('facetime') || lower.includes('truedepth');
+            const facingMode = isFront ? 'user' : 'environment';
+
+            let label = '';
+            let sub = raw || ('렌즈 #' + (idx + 1));
+            if (isFront) {
+              frontIndex++;
+              label = frontIndex === 1 ? '전면 카메라' : ('전면 카메라 ' + frontIndex);
+              sub = raw || '전면 렌즈';
+            } else {
+              backIndex++;
+              if (lower.includes('ultra wide') || lower.includes('초광각')) {
+                label = '후면 초광각';
+                sub = '0.5x Ultra Wide';
+              } else if (lower.includes('telephoto') || lower.includes('망원')) {
+                label = '후면 망원';
+                sub = 'Telephoto';
+              } else if (lower.includes('wide') || lower.includes('광각') || backIndex === 1) {
+                label = '후면 광각';
+                sub = '1x Wide';
+              } else {
+                label = '후면 렌즈 ' + backIndex;
+              }
+            }
+
+            const id = 'dev_' + dev.deviceId.slice(0, 12);
+            const prev = existingMap.get(id);
+            next.push({
+              id: id,
+              label: label,
+              sub: sub,
+              facingMode: facingMode,
+              deviceId: dev.deviceId,
+              state: prev ? prev.state : 'idle',
+              metrics: prev ? prev.metrics : null,
+              verdict: prev ? prev.verdict : null,
+              thumbUrl: prev ? prev.thumbUrl : null,
+              revealed: prev ? prev.revealed : false,
+              error: prev ? prev.error : null
+            });
+          });
+
+          // 전면이 맨 앞으로 오도록 정렬
+          if (next.length >= 2) {
+            next.sort((a, b) => (a.facingMode === 'user' ? -1 : 1) - (b.facingMode === 'user' ? -1 : 1));
+            lenses = next;
+          }
+        } catch (e) {}
+      }
+
+      // 에러 메시지 친절한 안내
       function describeCameraError(err) {
         const name = err && err.name ? err.name : '';
         if (name === 'NotAllowedError' || name === 'PermissionDeniedError') {
-          return '카메라 권한이 거부되었습니다. Safari 주소창 왼쪽 메뉴 → 웹사이트 설정 → 카메라를 [허용]으로 바꿔 주세요.';
+          return '카메라 권한이 차단되어 있습니다. Safari 주소창 왼쪽 아이콘 → 웹사이트 설정 → 카메라를 [허용]으로 바꿔주세요.';
         }
         if (name === 'NotFoundError') {
-          return '사용 가능한 카메라를 찾지 못했습니다. 아이폰 Safari에서 열면 전·후면 모두 정상 측정됩니다.';
+          return '이 기기에서 해당 카메라를 찾지 못했습니다. 아이폰 Safari에서 열면 전·후면 모두 정상 측정됩니다.';
         }
-        return '카메라에 접근할 수 없습니다. Safari 웹사이트 설정에서 카메라를 [허용]으로 바꾼 뒤 다시 시도하세요.';
+        return '카메라를 열 수 없습니다. 다른 앱이 카메라를 사용 중이거나 HTTPS 환경이 아닐 수 있습니다.';
       }
 
-      function evaluateResults(frontVal, backVal, opts) {
+      // 종합 판정 카드 업데이트
+      function setVerdictBanner(level, iconKind, title, desc, timeText) {
+        els.verdictCard.className = 'verdict' + (level ? ' ' + level : '');
+        els.verdictIcon.replaceChildren(
+          createSvgIcon(iconKind, iconKind === 'spinner' ? 'icon icon-lg spin' : 'icon icon-lg')
+        );
+        els.verdictTitle.textContent = title;
+        els.verdictDesc.textContent = desc;
+        if (timeText !== undefined) {
+          els.verdictTime.textContent = timeText;
+        }
+      }
+
+      // 렌즈 카드 리스트 DOM 렌더링
+      function renderLensCards() {
+        const criteria = getActiveCriteria();
+        const markPct = Math.min(96, Math.max(4, (criteria.lumaMax / 255) * 100));
+        els.lensSectionTitle.textContent = '렌즈별 광학 분석 (' + lenses.length + '개)';
+        els.togglePeekAllBtn.textContent = peekAll ? '미리보기 숨김' : '미리보기 표시';
+
+        els.lensList.replaceChildren();
+
+        lenses.forEach((lens) => {
+          const level = lens.verdict ? lens.verdict.level : '';
+          const card = document.createElement('article');
+          card.className = 'lens-card' + (level ? ' ' + level : '');
+
+          // 상단 행
+          const top = document.createElement('div');
+          top.className = 'lens-top';
+
+          const ident = document.createElement('div');
+          ident.className = 'lens-ident';
+
+          // 썸네일 프라이버시 버튼
+          const thumbBtn = document.createElement('button');
+          thumbBtn.type = 'button';
+          thumbBtn.className = 'lens-thumb-btn';
+          thumbBtn.setAttribute('aria-label', lens.label + ' 스냅샷 미리보기 전환');
+          thumbBtn.addEventListener('click', () => {
+            if (!lens.thumbUrl) {
+              showToast('먼저 검사를 실행해 주세요.');
+              return;
+            }
+            lens.revealed = !lens.revealed;
+            renderLensCards();
+          });
+
+          const showClear = peekAll || lens.revealed || (settings.privacy === 'warnOnly' && level && level !== 'ok');
+          if (lens.thumbUrl) {
+            const img = document.createElement('img');
+            img.src = lens.thumbUrl;
+            img.alt = '';
+            img.className = 'lens-thumb-img';
+            if (!showClear) {
+              if (settings.privacy === 'hidden') img.classList.add('hidden');
+              else img.classList.add('blurred');
+            }
+            thumbBtn.appendChild(img);
+            if (!showClear) {
+              const ov = document.createElement('span');
+              ov.className = 'lens-thumb-overlay';
+              ov.appendChild(createSvgIcon(settings.privacy === 'hidden' ? 'eyeOff' : 'eye', 'icon icon-sm'));
+              thumbBtn.appendChild(ov);
+            }
+          } else {
+            thumbBtn.appendChild(createSvgIcon('camera', 'icon icon-sm'));
+          }
+
+          const nameWrap = document.createElement('div');
+          nameWrap.className = 'lens-name-wrap';
+
+          const nameEl = document.createElement('div');
+          nameEl.className = 'lens-name';
+          nameEl.textContent = lens.label;
+
+          const subEl = document.createElement('div');
+          subEl.className = 'lens-sub';
+          subEl.textContent = lens.sub;
+
+          nameWrap.appendChild(nameEl);
+          nameWrap.appendChild(subEl);
+          ident.appendChild(thumbBtn);
+          ident.appendChild(nameWrap);
+
+          const right = document.createElement('div');
+          right.className = 'lens-right';
+
+          const chip = document.createElement('span');
+          chip.className = 'status-chip' + (level ? ' ' + level : '');
+          if (lens.state === 'measuring') chip.textContent = '측정 중';
+          else if (lens.state === 'error') chip.textContent = '오류';
+          else if (lens.verdict) chip.textContent = lens.verdict.badge;
+          else chip.textContent = '대기';
+
+          const reBtn = document.createElement('button');
+          reBtn.type = 'button';
+          reBtn.className = 'icon-btn';
+          reBtn.disabled = isRunning;
+          reBtn.setAttribute('aria-label', lens.label + '만 다시 검사');
+          reBtn.appendChild(createSvgIcon('refresh', 'icon icon-sm'));
+          reBtn.addEventListener('click', () => runCheck(lens.id));
+
+          right.appendChild(chip);
+          right.appendChild(reBtn);
+
+          top.appendChild(ident);
+          top.appendChild(right);
+          card.appendChild(top);
+
+          // 3중 광학 지표 셀
+          const m = lens.metrics;
+          const mGrid = document.createElement('div');
+          mGrid.className = 'metrics-grid';
+
+          const makeMetric = (k, v, cls) => {
+            const cell = document.createElement('div');
+            cell.className = 'metric-cell';
+            const kEl = document.createElement('span');
+            kEl.className = 'metric-k';
+            kEl.textContent = k;
+            const vEl = document.createElement('span');
+            vEl.className = 'metric-v' + (cls ? ' ' + cls : '');
+            vEl.textContent = v;
+            cell.appendChild(kEl);
+            cell.appendChild(vEl);
+            return cell;
+          };
+
+          const jpegCls = m ? (m.jpegKB <= criteria.jpegMax ? 'ok' : 'warn') : '';
+          const lumaCls = m ? (m.luma <= criteria.lumaMax ? 'ok' : 'warn') : '';
+          const edgeCls = m ? (m.edge <= criteria.edgeMax ? 'ok' : 'caution') : '';
+
+          mGrid.appendChild(makeMetric('JPEG 크기', m ? (m.jpegKB.toFixed(1) + ' KB') : '--', jpegCls));
+          mGrid.appendChild(makeMetric('밝기 (0-255)', m ? m.luma.toFixed(1) : '--', lumaCls));
+          mGrid.appendChild(makeMetric('윤곽선(초점)', m ? m.edge.toFixed(1) : '--', edgeCls));
+          card.appendChild(mGrid);
+
+          // 게이지 바 (기존 JPEG 모드에서는 JPEG KB 기준, 그 외 밝기 기준)
+          const track = document.createElement('div');
+          track.className = 'gauge-track';
+          const fill = document.createElement('div');
+          fill.className = 'gauge-fill' + (level ? ' ' + level : '');
+          const isJpegGauge = criteria.mode === 'jpegOnly';
+          const fillPct = m
+            ? (isJpegGauge
+                ? Math.min(100, Math.max(4, (m.jpegKB / 10) * 100))
+                : Math.min(100, Math.max(3, (m.luma / 255) * 100)))
+            : (lens.state === 'measuring' ? 18 : 0);
+          fill.style.width = fillPct + '%';
+          const mark = document.createElement('div');
+          mark.className = 'gauge-mark';
+          mark.style.left = isJpegGauge
+            ? (Math.min(96, Math.max(4, (criteria.jpegMax / 10) * 100)) + '%')
+            : (markPct + '%');
+          track.appendChild(fill);
+          track.appendChild(mark);
+          card.appendChild(track);
+
+          // 진단 한 줄 코멘트
+          const note = document.createElement('div');
+          note.className = 'lens-note';
+          if (lens.state === 'measuring') {
+            note.textContent = '노출 안정화 후 밝기·윤곽선·들뜸을 측정 중입니다...';
+          } else if (lens.state === 'error') {
+            note.textContent = describeCameraError(lens.error);
+          } else if (lens.verdict) {
+            note.textContent = lens.verdict.note;
+          } else {
+            note.textContent = '새로고침 버튼으로 이 렌즈만 단독 재검사할 수 있습니다.';
+          }
+          card.appendChild(note);
+
+          els.lensList.appendChild(card);
+        });
+      }
+
+      // 전체 결과 종합 판정 및 단축어 연동 판단
+      function evaluateAll(opts) {
         const isSimulation = Boolean(opts && opts.isSimulation);
         const allowAuto = opts && typeof opts.allowAuto === 'boolean' ? opts.allowAuto : !isSimulation;
+        const recordHistory = Boolean(opts && opts.recordHistory && !isSimulation);
         const elapsedMs = (opts && opts.elapsedMs) || 0;
-        const t = settings.threshold;
 
-        lastFrontVal = frontVal;
-        lastBackVal = backVal;
         isLastSimulation = isSimulation;
 
-        if (frontVal !== null) updateCamCard('front', frontVal, t);
-        else updateCamCard('front', null, t, lastFrontErr ? '오류' : '대기');
-
-        if (backVal !== null) updateCamCard('back', backVal, t);
-        else updateCamCard('back', null, t, lastBackErr ? '오류' : '대기');
-
-        // 둘 다 측정 실패한 경우
-        if (frontVal === null && backVal === null) {
-          els.shortcutBtn.classList.remove('visible');
-          setOverallStatus('info', '🔒', '카메라 접근 필요', describeCameraError(lastFrontErr || lastBackErr), elapsedMs);
-          return;
-        }
-
-        const frontOk = frontVal !== null && frontVal <= t;
-        const backOk = backVal !== null && backVal <= t;
-        const hasPartialError = frontVal === null || backVal === null;
-
-        if (frontOk && backOk) {
-          els.shortcutBtn.classList.remove('visible');
-          setOverallStatus(
-            'ok',
-            '✅',
-            '전·후면 카메라 스티커 정상',
-            (isSimulation ? '[미리보기] ' : '') +
-              '양쪽 렌즈 모두 기준(' + t + ') 이하로 가려져 있습니다.',
-            elapsedMs
-          );
-          if (allowAuto && settings.autoOkShortcut && settings.okShortcutName.trim()) {
-            const okText = '✅ 전·후면 스티커 정상 (전면 ' +
-              frontVal.toFixed(1) + ', 후면 ' + backVal.toFixed(1) + ')';
-            scheduleAutoShortcut(settings.okShortcutName, okText, 650);
+        // 모든 측정 완료 렌즈 재분류
+        lenses.forEach((lens) => {
+          if (lens.metrics) {
+            lens.verdict = classifyLens(lens.metrics);
           }
+        });
+
+        renderLensCards();
+
+        const measured = lenses.filter((l) => l.metrics && l.verdict);
+        const errored = lenses.filter((l) => l.state === 'error');
+        const timeStr = '확인 시각 ' + formatClock() + (elapsedMs ? (' · ' + (elapsedMs / 1000).toFixed(1) + '초') : '');
+
+        if (measured.length === 0) {
+          els.urgentRow.classList.remove('visible');
+          const firstErr = errored[0] ? errored[0].error : null;
+          setVerdictBanner('caution', 'caution', '카메라 권한이 필요합니다', describeCameraError(firstErr), timeStr);
           return;
         }
 
-        const missing = [];
-        if (frontVal !== null && !frontOk) missing.push('전면');
-        if (backVal !== null && !backOk) missing.push('후면');
+        const warnLenses = measured.filter((l) => l.verdict.level === 'warn');
+        const cautionLenses = measured.filter((l) => l.verdict.level === 'caution');
+        const summaryParts = measured.map((l) => l.label.replace(' 카메라', '') + ' ' + l.metrics.jpegKB.toFixed(1) + 'KB');
 
-        const fStr = frontVal !== null ? frontVal.toFixed(1) : '오류';
-        const bStr = backVal !== null ? backVal.toFixed(1) : '오류';
+        // 1) 미부착 경고 존재
+        if (warnLenses.length > 0) {
+          const names = warnLenses.map((l) => l.label.replace(' 카메라', '')).join('·');
+          lastPrimaryWarnSide = warnLenses[0].facingMode;
+          lastReportText = settings.reportFormat === 'simple'
+            ? '보안스티커'
+            : ('보안스티커 확인 필요 (' + names + ' · ' + summaryParts.join(', ') + ')');
 
-        if (missing.length > 0) {
-          lastReportText = missing.join('·') + ' 카메라 스티커 확인 필요 (전면 ' + fStr + ', 후면 ' + bStr + ')';
-          els.shortcutBtn.classList.add('visible');
-          setOverallStatus(
+          els.urgentRow.classList.add('visible');
+          setVerdictBanner(
             'warn',
-            '⚠️',
-            missing.join('·') + ' 스티커 확인 필요!',
-            (isSimulation ? '[미리보기] ' : '') +
-              '기준 밝기(' + t + ')를 초과했습니다. 보안 스티커가 떨어졌는지 확인하세요.',
-            elapsedMs
+            'warn',
+            names + ' 스티커 미부착 경고',
+            (isSimulation ? '[미리보기] ' : '') + '렌즈가 노출되어 있습니다. 아래 [실시간으로 붙이기]로 바로 교정하세요.',
+            timeStr
           );
+
           if (!isSimulation && navigator.vibrate) {
             try { navigator.vibrate([120, 60, 120]); } catch (e) {}
           }
+          if (recordHistory) {
+            appendHistory({ ts: Date.now(), level: 'warn', badge: '미부착', title: names + ' 스티커 확인 필요', summary: summaryParts.join(' · ') });
+          }
           if (allowAuto && settings.autoShortcut && settings.shortcutName.trim()) {
-            scheduleAutoShortcut(settings.shortcutName, lastReportText, 900);
+            scheduleAutoShortcut(settings.shortcutName, lastReportText, 900, 'warn');
           }
           return;
         }
 
-        if (hasPartialError) {
-          const errSide = frontVal === null ? '전면' : '후면';
-          els.shortcutBtn.classList.remove('visible');
-          setOverallStatus(
-            'info',
-            'ℹ️',
-            errSide + ' 카메라만 확인 실패',
-            errSide + ' 카드를 탭해 다시 측정해 주세요.',
-            elapsedMs
+        // 2) 들뜸 또는 어두운 환경 주의
+        if (cautionLenses.length > 0) {
+          const names = cautionLenses.map((l) => l.label.replace(' 카메라', '')).join('·');
+          lastPrimaryWarnSide = cautionLenses[0].facingMode;
+          lastReportText = settings.reportFormat === 'simple'
+            ? '보안스티커'
+            : ('보안스티커 재확인 필요 (' + names + ' · ' + summaryParts.join(', ') + ')');
+
+          els.urgentRow.classList.add('visible');
+          setVerdictBanner(
+            'caution',
+            'caution',
+            names + ' 스티커 재확인 필요',
+            (isSimulation ? '[미리보기] ' : '') + cautionLenses[0].verdict.note,
+            timeStr
           );
+
+          if (recordHistory) {
+            appendHistory({ ts: Date.now(), level: 'caution', badge: '재확인', title: names + ' 들뜸·어두움 주의', summary: summaryParts.join(' · ') });
+          }
+          if (allowAuto && settings.autoShortcut && settings.shortcutName.trim()) {
+            scheduleAutoShortcut(settings.shortcutName, lastReportText, 1100, 'warn');
+          }
+          return;
+        }
+
+        // 3) 일부 렌즈 오류
+        if (errored.length > 0) {
+          els.urgentRow.classList.remove('visible');
+          const errNames = errored.map((l) => l.label).join(', ');
+          setVerdictBanner(
+            'caution',
+            'caution',
+            errNames + ' 확인 실패',
+            '측정된 렌즈는 정상이지만 일부 렌즈를 열지 못했습니다. 해당 카드의 새로고침 버튼을 눌러주세요.',
+            timeStr
+          );
+          return;
+        }
+
+        // 4) 모든 렌즈 정상 부착
+        els.urgentRow.classList.remove('visible');
+        const allOkText = settings.reportFormat === 'simple'
+          ? '정상'
+          : ('전·후면 스티커 정상 (' + summaryParts.join(', ') + ')');
+
+        setVerdictBanner(
+          'ok',
+          'ok',
+          lenses.length + '개 렌즈 모두 정상 부착',
+          (isSimulation ? '[미리보기] ' : '') + '밝기·윤곽선·들뜸 편차 모두 보안 기준 이내입니다.',
+          timeStr
+        );
+
+        if (recordHistory) {
+          appendHistory({ ts: Date.now(), level: 'ok', badge: '정상', title: lenses.length + '개 렌즈 정상 부착', summary: summaryParts.join(' · ') });
+        }
+        if (allowAuto && settings.autoOkShortcut && settings.okShortcutName.trim()) {
+          scheduleAutoShortcut(settings.okShortcutName, allOkText, 650, 'ok');
         }
       }
 
+      // 검사 실행 중 UI 잠금
       function setBusy(busy) {
         isRunning = busy;
         els.recheckBtn.disabled = busy;
-        els.frontCard.disabled = busy;
-        els.backCard.disabled = busy;
+        els.liveToggleBtn.disabled = busy && !liveState.active;
+        els.recheckBtnLabel.textContent = busy ? '무음 측정 중...' : '다시 무음 검사';
+        renderLensCards();
       }
 
-      async function runCheck(targetSide) {
+      // 메인 무음 카메라 검사 실행
+      async function runCheck(targetLensId) {
         if (isRunning) return;
+        if (liveState.active) {
+          await stopLiveAssist(false);
+        }
         cancelAutoShortcut(false);
         setBusy(true);
-        els.shortcutBtn.classList.remove('visible');
+        els.urgentRow.classList.remove('visible');
 
         const startedAt = Date.now();
 
         if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-          updateCamCard('front', null, settings.threshold, '미지원');
-          updateCamCard('back', null, settings.threshold, '미지원');
-          setOverallStatus(
-            'info',
-            'ℹ️',
+          lenses.forEach((l) => {
+            l.state = 'error';
+            l.metrics = null;
+            l.verdict = null;
+            l.error = { name: 'Unsupported' };
+          });
+          renderLensCards();
+          setVerdictBanner(
+            'caution',
+            'caution',
             'HTTPS(Safari) 환경이 필요합니다',
-            '아이폰 Safari에서 HTTPS 주소로 열면 전면·후면 무음 검사가 자동 실행됩니다.'
+            '아이폰 Safari에서 GitHub Pages 등 HTTPS 주소로 열면 무음 검사가 자동으로 실행됩니다.',
+            '확인 시각 ' + formatClock()
           );
           setBusy(false);
           return;
         }
 
-        const checkFront = !targetSide || targetSide === 'front';
-        const checkBack = !targetSide || targetSide === 'back';
-
-        let frontVal = checkFront ? null : lastFrontVal;
-        let backVal = checkBack ? null : lastBackVal;
-        if (checkFront) lastFrontErr = null;
-        if (checkBack) lastBackErr = null;
-
         try {
-          if (checkFront) {
-            setOverallStatus(
+          // 전체 검사 시작 전 멀티 렌즈 구성 동기화
+          if (!targetLensId) {
+            await discoverLensesIfNeeded();
+          }
+
+          const targets = targetLensId
+            ? lenses.filter((l) => l.id === targetLensId)
+            : lenses;
+
+          for (let i = 0; i < targets.length; i++) {
+            const lens = targets[i];
+            lens.state = 'measuring';
+            lens.error = null;
+            setVerdictBanner(
               '',
               'spinner',
-              '전면 카메라 확인 중...',
-              '셔터음 없이 중앙 렌즈 밝기를 측정하고 있습니다.'
+              lens.label + ' 측정 중 (' + (i + 1) + '/' + targets.length + ')',
+              '셔터음 없이 중앙 밝기, 초점 윤곽선, 가장자리 빛샘을 분석하고 있습니다.',
+              '진행 중...'
             );
-            updateCamCard('front', null, settings.threshold);
-            if (checkBack) updateCamCard('back', null, settings.threshold, '대기');
+            renderLensCards();
 
             try {
-              frontVal = await measureCameraBrightness('user');
-              updateCamCard('front', frontVal, settings.threshold);
+              const result = await probeSingleLens(lens);
+              lens.metrics = result.metrics;
+              lens.thumbUrl = result.thumbUrl;
+              lens.verdict = classifyLens(result.metrics);
+              lens.state = 'done';
+
+              // 최초 권한 허용 직후 전체 렌즈 모드가 켜져 있다면 추가 렌즈 탐지
+              if (!targetLensId && i === 0 && settings.allLenses && lenses.length === 2 && !lenses[0].deviceId) {
+                await discoverLensesIfNeeded();
+              }
             } catch (err) {
-              lastFrontErr = err;
-              updateCamCard('front', null, settings.threshold, '오류');
+              lens.state = 'error';
+              lens.metrics = null;
+              lens.verdict = null;
+              lens.error = err;
             }
-          }
 
-          if (checkFront && checkBack) {
-            await sleep(100);
-          }
-
-          if (checkBack) {
-            setOverallStatus(
-              '',
-              'spinner',
-              '후면 카메라 확인 중...',
-              frontVal !== null
-                ? ('전면 완료(' + frontVal.toFixed(1) + '). 후면으로 전환합니다.')
-                : '후면 렌즈 밝기를 측정하고 있습니다.'
-            );
-            updateCamCard('back', null, settings.threshold);
-
-            try {
-              backVal = await measureCameraBrightness('environment');
-              updateCamCard('back', backVal, settings.threshold);
-            } catch (err) {
-              lastBackErr = err;
-              updateCamCard('back', null, settings.threshold, '오류');
+            renderLensCards();
+            if (i + 1 < targets.length) {
+              await sleep(85);
             }
           }
 
           lastElapsedMs = Date.now() - startedAt;
           lastCheckAt = Date.now();
-          evaluateResults(frontVal, backVal, {
+
+          evaluateAll({
             isSimulation: false,
-            allowAuto: !targetSide,
+            allowAuto: !targetLensId,
+            recordHistory: !targetLensId,
             elapsedMs: lastElapsedMs
           });
         } finally {
@@ -1227,6 +2892,179 @@
         }
       }
 
+      // ============================================================
+      // 실시간 스티커 부착 도우미 (Live Assist Mode)
+      // ============================================================
+      async function startLiveAssist(preferredFacing) {
+        if (isRunning) return;
+        cancelAutoShortcut(false);
+        switchTab('inspect');
+
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          showToast('HTTPS(Safari) 환경에서만 실시간 부착 도우미를 사용할 수 있습니다.');
+          return;
+        }
+
+        if (liveState.active) {
+          await stopLiveAssist(false);
+        }
+
+        liveState.active = true;
+        liveState.facingMode = preferredFacing || lastPrimaryWarnSide || 'environment';
+        liveState.label = liveState.facingMode === 'user' ? '전면 카메라' : '후면 카메라';
+        liveState.prevFrame = null;
+        liveState.okSince = 0;
+
+        els.livePanel.className = 'live-panel active';
+        els.liveTitleText.textContent = '실시간 부착 · ' + liveState.label;
+        els.liveVerdict.textContent = '카메라 연결 중...';
+        els.liveSub.textContent = '스티커를 렌즈에 맞추면 즉시 초록색으로 바뀝니다.';
+        els.liveToggleBtn.classList.add('active');
+        els.liveToggleLabel.textContent = '실시간 종료';
+        els.liveVideo.classList.toggle('masked', liveState.masked);
+        els.liveMaskBtn.textContent = liveState.masked ? '영상 흐림 해제' : '영상 흐리게';
+
+        // 화면 꺼짐 방지(지원 브라우저)
+        if (navigator.wakeLock && navigator.wakeLock.request) {
+          try {
+            liveState.wakeLock = await navigator.wakeLock.request('screen');
+          } catch (e) {}
+        }
+
+        try {
+          liveState.stream = await openLensStream({ facingMode: liveState.facingMode, deviceId: null });
+          els.liveVideo.srcObject = liveState.stream;
+          await els.liveVideo.play().catch(() => {});
+          liveState.lastTick = 0;
+          liveState.rafId = requestAnimationFrame(liveAssistLoop);
+        } catch (err) {
+          showToast(describeCameraError(err));
+          await stopLiveAssist(false);
+        }
+      }
+
+      function liveAssistLoop(ts) {
+        if (!liveState.active) return;
+        if (ts - liveState.lastTick >= 160 && els.liveVideo.readyState >= 2) {
+          liveState.lastTick = ts;
+          const res = analyzeFrame(els.liveVideo, liveState.prevFrame);
+          liveState.prevFrame = res.gray;
+          const m = res.metrics;
+          const v = classifyLens(m);
+          const crit = getActiveCriteria();
+
+          els.liveJpeg.textContent = m.jpegKB.toFixed(1) + ' KB';
+          els.liveLuma.textContent = m.luma.toFixed(1);
+          els.liveEdge.textContent = m.edge.toFixed(1);
+
+          els.liveJpeg.className = 'metric-v ' + (m.jpegKB <= crit.jpegMax ? 'ok' : 'warn');
+          els.liveLuma.className = 'metric-v ' + (m.luma <= crit.lumaMax ? 'ok' : 'warn');
+          els.liveEdge.className = 'metric-v ' + (m.edge <= crit.edgeMax ? 'ok' : 'caution');
+
+          if (v.level === 'ok') {
+            if (!liveState.okSince) {
+              liveState.okSince = Date.now();
+              if (navigator.vibrate) {
+                try { navigator.vibrate(70); } catch (e) {}
+              }
+            }
+            const holdSec = ((Date.now() - liveState.okSince) / 1000).toFixed(1);
+            els.livePanel.className = 'live-panel active ok';
+            els.liveVerdict.textContent = '부착 완료 (' + holdSec + '초 유지)';
+            els.liveSub.textContent = '1.5초 유지 시 자동으로 완료하고 전체 재검사합니다.';
+
+            if (Date.now() - liveState.okSince >= 1500) {
+              stopLiveAssist(true);
+              return;
+            }
+          } else {
+            liveState.okSince = 0;
+            els.livePanel.className = 'live-panel active warn';
+            els.liveVerdict.textContent = v.code === 'PEEL' ? '가장자리가 들떠 있습니다' : '렌즈가 노출되어 있습니다';
+            els.liveSub.textContent = '스티커를 렌즈 중앙에 맞춰 꾹 눌러 주세요.';
+          }
+        }
+        liveState.rafId = requestAnimationFrame(liveAssistLoop);
+      }
+
+      async function stopLiveAssist(triggerRecheck) {
+        liveState.active = false;
+        if (liveState.rafId) {
+          cancelAnimationFrame(liveState.rafId);
+          liveState.rafId = null;
+        }
+        await stopMediaStream(liveState.stream, els.liveVideo);
+        liveState.stream = null;
+        liveState.prevFrame = null;
+        if (liveState.wakeLock) {
+          try { await liveState.wakeLock.release(); } catch (e) {}
+          liveState.wakeLock = null;
+        }
+
+        els.livePanel.className = 'live-panel';
+        els.liveToggleBtn.classList.remove('active');
+        els.liveToggleLabel.textContent = '실시간 부착';
+
+        if (triggerRecheck) {
+          showToast('스티커 부착 확인! 전체 렌즈를 최종 검증합니다.');
+          setTimeout(() => runCheck(), 220);
+        }
+      }
+
+      // 탭 전환
+      function switchTab(tabName) {
+        activeTab = tabName;
+        if (tabName !== 'inspect') {
+          cancelAutoShortcut(false);
+        }
+        els.tabBtns.forEach((btn) => {
+          const isMatch = btn.dataset.tab === tabName;
+          btn.classList.toggle('active', isMatch);
+          btn.setAttribute('aria-selected', String(isMatch));
+        });
+        els.viewInspect.classList.toggle('active', tabName === 'inspect');
+        els.viewHistory.classList.toggle('active', tabName === 'history');
+        els.viewSettings.classList.toggle('active', tabName === 'settings');
+      }
+
+      // 설정 UI 동기화
+      function syncSettingsUI() {
+        const presetLabel = PRESET_PROFILES[settings.preset].label;
+        els.engineSummary.textContent = 'JPEG + 광학 4중 판정 · ' + presetLabel + (settings.allLenses ? ' · 전체 렌즈' : '');
+
+        const mode = getAutoMode();
+        els.modePill.classList.toggle('active', mode !== 'off');
+        els.modePillText.textContent = mode === 'all'
+          ? '자동 연동 · 항상'
+          : (mode === 'warn' ? '자동 연동 · 경고' : '무음 모드');
+
+        els.presetBtns.forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.preset === settings.preset);
+        });
+
+        els.allLensSwitch.checked = settings.allLenses;
+        els.jpegSlider.value = String(settings.jpegLimitKB);
+        els.jpegText.textContent = settings.jpegLimitKB.toFixed(1) + ' KB';
+        els.thresholdSlider.value = String(settings.threshold);
+        els.thresholdText.textContent = settings.threshold + ' / 255';
+        els.edgeSlider.value = String(settings.edgeLimit);
+        els.edgeText.textContent = settings.edgeLimit.toFixed(1);
+
+        els.privacyBtns.forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.privacy === settings.privacy);
+        });
+        els.autoModeBtns.forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.automode === mode);
+        });
+        els.formatBtns.forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.format === settings.reportFormat);
+        });
+
+        els.shortcutNameInput.value = settings.shortcutName;
+        els.urlPreview.textContent = buildAutomationUrl();
+      }
+
+      // 클립보드 복사 (iOS 폴백 포함)
       async function copyText(text) {
         if (navigator.clipboard && navigator.clipboard.writeText) {
           try {
@@ -1250,72 +3088,159 @@
         }
       }
 
-      els.statusCard.addEventListener('click', () => runCheck());
-      els.recheckBtn.addEventListener('click', () => runCheck());
-      els.frontCard.addEventListener('click', () => runCheck('front'));
-      els.backCard.addEventListener('click', () => runCheck('back'));
-
-      els.autoBanner.addEventListener('click', () => cancelAutoShortcut(true));
-
-      els.shortcutBtn.addEventListener('click', () => {
-        cancelAutoShortcut(false);
-        triggerShortcut(settings.shortcutName, lastReportText || '보안스티커 확인 필요');
+      // ============================================================
+      // 이벤트 바인딩
+      // ============================================================
+      els.tabBtns.forEach((btn) => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
       });
 
-      els.settingsToggle.addEventListener('click', () => {
-        const isOpen = els.settingsBody.classList.toggle('open');
-        els.settingsToggle.setAttribute('aria-expanded', String(isOpen));
-        els.toggleArrow.textContent = isOpen ? '▴' : '▾';
-        if (isOpen) cancelAutoShortcut(false);
+      els.verdictCard.addEventListener('click', () => runCheck());
+      els.recheckBtn.addEventListener('click', () => {
+        switchTab('inspect');
+        runCheck();
+      });
+
+      els.liveToggleBtn.addEventListener('click', () => {
+        if (liveState.active) stopLiveAssist(false);
+        else startLiveAssist(lastPrimaryWarnSide);
+      });
+
+      els.liveCloseBtn.addEventListener('click', () => stopLiveAssist(false));
+      els.liveSwitchBtn.addEventListener('click', () => {
+        const nextSide = liveState.facingMode === 'environment' ? 'user' : 'environment';
+        startLiveAssist(nextSide);
+      });
+      els.liveMaskBtn.addEventListener('click', () => {
+        liveState.masked = !liveState.masked;
+        els.liveVideo.classList.toggle('masked', liveState.masked);
+        els.liveMaskBtn.textContent = liveState.masked ? '영상 흐림 해제' : '영상 흐리게';
+      });
+
+      els.autoBanner.addEventListener('click', () => cancelAutoShortcut(true));
+      els.urgentLiveBtn.addEventListener('click', () => startLiveAssist(lastPrimaryWarnSide));
+      els.urgentShortcutBtn.addEventListener('click', () => {
+        cancelAutoShortcut(false);
+        triggerShortcut(settings.shortcutName, lastReportText || '확인 필요');
+      });
+
+      els.togglePeekAllBtn.addEventListener('click', () => {
+        peekAll = !peekAll;
+        renderLensCards();
+      });
+
+      // 판정 방식 프리셋 전환
+      els.presetBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const p = btn.dataset.preset;
+          settings.preset = p;
+          saveSettings();
+          syncSettingsUI();
+          if (lenses.some((l) => l.metrics)) {
+            evaluateAll({ isSimulation: isLastSimulation, allowAuto: false, elapsedMs: lastElapsedMs });
+          } else {
+            renderLensCards();
+          }
+          showToast('판정 방식: ' + PRESET_PROFILES[p].label);
+        });
+      });
+
+      // 전체 렌즈 검사 스위치
+      els.allLensSwitch.addEventListener('change', (e) => {
+        settings.allLenses = e.target.checked;
+        saveSettings();
+        syncSettingsUI();
+        showToast(settings.allLenses ? '전체 물리 렌즈 정밀 검사 켬' : '빠른 전·후면 검사 모드');
+      });
+
+      // JPEG / 밝기 / 윤곽선 슬라이더 실시간 재판정
+      els.jpegSlider.addEventListener('input', (e) => {
+        settings.jpegLimitKB = clampJpegKB(e.target.value);
+        saveSettings();
+        syncSettingsUI();
+        if (lenses.some((l) => l.metrics)) {
+          evaluateAll({ isSimulation: isLastSimulation, allowAuto: false, elapsedMs: lastElapsedMs });
+        }
       });
 
       els.thresholdSlider.addEventListener('input', (e) => {
         settings.threshold = clampThreshold(e.target.value);
         saveSettings();
         syncSettingsUI();
-        if (lastFrontVal !== null || lastBackVal !== null) {
-          evaluateResults(lastFrontVal, lastBackVal, {
-            isSimulation: isLastSimulation,
-            allowAuto: false,
-            elapsedMs: lastElapsedMs
-          });
+        if (lenses.some((l) => l.metrics)) {
+          evaluateAll({ isSimulation: isLastSimulation, allowAuto: false, elapsedMs: lastElapsedMs });
         }
       });
 
-      els.calibrateBtn.addEventListener('click', () => {
-        if (lastFrontVal === null && lastBackVal === null) {
-          showToast('먼저 무음 검사를 한 번 실행해 주세요.');
-          return;
-        }
-        const vals = [lastFrontVal, lastBackVal].filter((v) => v !== null);
-        const maxVal = Math.max.apply(null, vals);
-        if (maxVal > 60) {
-          showToast('스티커가 붙은 상태에서 눌러주세요 (현재 밝기 ' + maxVal.toFixed(0) + ')');
-          return;
-        }
-        settings.threshold = clampThreshold(Math.max(10, Math.ceil(maxVal + 10)));
+      els.edgeSlider.addEventListener('input', (e) => {
+        settings.edgeLimit = clampEdge(e.target.value);
         saveSettings();
         syncSettingsUI();
-        evaluateResults(lastFrontVal, lastBackVal, {
-          isSimulation: isLastSimulation,
-          allowAuto: false,
-          elapsedMs: lastElapsedMs
-        });
-        showToast('기준값을 ' + settings.threshold + '으로 자동 맞춤했습니다.');
+        if (lenses.some((l) => l.metrics)) {
+          evaluateAll({ isSimulation: isLastSimulation, allowAuto: false, elapsedMs: lastElapsedMs });
+        }
       });
 
-      els.segBtns.forEach((btn) => {
+      // 원탭 자동 맞춤 (JPEG 크기 + 밝기 + 윤곽선 동시 캘리브레이션)
+      els.calibrateBtn.addEventListener('click', () => {
+        const measured = lenses.filter((l) => l.metrics);
+        if (measured.length === 0) {
+          showToast('먼저 무음 검사를 1회 실행해 주세요.');
+          return;
+        }
+        const maxJpeg = Math.max.apply(null, measured.map((l) => l.metrics.jpegKB || 0));
+        const maxLuma = Math.max.apply(null, measured.map((l) => l.metrics.luma));
+        const maxEdge = Math.max.apply(null, measured.map((l) => l.metrics.edge));
+
+        if (maxEdge > 8.0 || maxJpeg > 7.5) {
+          showToast('스티커가 붙은 상태에서 눌러주세요 (JPEG ' + maxJpeg.toFixed(1) + 'KB, 윤곽선 ' + maxEdge.toFixed(1) + ')');
+          return;
+        }
+        settings.jpegLimitKB = clampJpegKB(Math.max(2.5, maxJpeg + 1.2));
+        if (maxLuma > 75) {
+          settings.preset = 'translucent';
+          settings.edgeLimit = clampEdge(Math.max(3.0, maxEdge + 1.5));
+          saveSettings();
+          syncSettingsUI();
+          evaluateAll({ isSimulation: isLastSimulation, allowAuto: false, elapsedMs: lastElapsedMs });
+          showToast('빛 투과 감지 → [반투명·컬러] (JPEG ' + settings.jpegLimitKB.toFixed(1) + 'KB) 맞춤 완료');
+          return;
+        }
+
+        settings.preset = 'hybrid';
+        settings.threshold = clampThreshold(Math.max(12, Math.ceil(maxLuma + 10)));
+        settings.edgeLimit = clampEdge(Math.max(3.5, maxEdge + 1.8));
+        saveSettings();
+        syncSettingsUI();
+        evaluateAll({ isSimulation: isLastSimulation, allowAuto: false, elapsedMs: lastElapsedMs });
+        showToast('JPEG ' + settings.jpegLimitKB.toFixed(1) + 'KB · 밝기 ' + settings.threshold + ' 자동 맞춤 완료');
+      });
+
+      // 프라이버시 모드
+      els.privacyBtns.forEach((btn) => {
         btn.addEventListener('click', () => {
-          const mode = btn.dataset.mode;
+          settings.privacy = btn.dataset.privacy;
+          peekAll = false;
+          lenses.forEach((l) => { l.revealed = false; });
+          saveSettings();
+          syncSettingsUI();
+          renderLensCards();
+        });
+      });
+
+      // 단축어 자동 실행 모드
+      els.autoModeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const mode = btn.dataset.automode;
           settings.autoShortcut = mode === 'warn' || mode === 'all';
           settings.autoOkShortcut = mode === 'all';
           saveSettings();
           syncSettingsUI();
-          const label = mode === 'all' ? '항상 자동 실행' : (mode === 'warn' ? '경고 시만 자동 실행' : '자동 실행 끔');
-          showToast(label);
+          showToast(mode === 'all' ? '항상 단축어 자동 실행' : (mode === 'warn' ? '경고 시만 자동 실행' : '자동 실행 끔'));
         });
       });
 
+      // 단축어 이름 & 형식
       els.shortcutNameInput.addEventListener('input', (e) => {
         settings.shortcutName = e.target.value;
         settings.okShortcutName = e.target.value;
@@ -1323,40 +3248,96 @@
         syncSettingsUI();
       });
 
+      els.formatBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          settings.reportFormat = btn.dataset.format;
+          saveSettings();
+          syncSettingsUI();
+          showToast(settings.reportFormat === 'simple' ? '단순 키워드(정상 / 확인 필요)로 전달' : '상세 수치 리포트로 전달');
+        });
+      });
+
+      // 단축어 즉시 테스트 발송
+      els.testShortcutOkBtn.addEventListener('click', () => {
+        const msg = settings.reportFormat === 'simple' ? '정상' : '전·후면 스티커 정상 (테스트)';
+        triggerShortcut(settings.shortcutName, msg);
+      });
+
+      els.testShortcutWarnBtn.addEventListener('click', () => {
+        const msg = settings.reportFormat === 'simple' ? '보안스티커' : '보안스티커 확인 필요 (후면 · 8.9KB 테스트)';
+        triggerShortcut(settings.shortcutName, msg);
+      });
+
+      // 자동화 URL 복사
       els.copyUrlBtn.addEventListener('click', async () => {
-        const url = buildAutomationUrl();
-        const ok = await copyText(url);
+        const ok = await copyText(buildAutomationUrl());
         if (ok) {
-          els.copyUrlBtn.textContent = '복사됨 ✓';
-          setTimeout(() => { els.copyUrlBtn.textContent = '복사'; }, 1500);
+          els.copyUrlBtn.textContent = '복사됨';
+          setTimeout(() => { els.copyUrlBtn.textContent = '복사'; }, 1400);
           showToast('자동화용 URL을 복사했습니다.');
         } else {
-          showToast('복사 실패 — 주소를 직접 길게 눌러 복사하세요.');
+          showToast('복사에 실패했습니다. 주소를 직접 길게 눌러 복사하세요.');
         }
       });
 
+      // 회사 도착 자동화 추천 설정 1탭 적용 + URL 복사
+      els.applyArrivalPresetBtn.addEventListener('click', async () => {
+        settings.preset = 'hybrid';
+        settings.jpegLimitKB = 4.0;
+        settings.threshold = 25;
+        settings.edgeLimit = 4.5;
+        settings.autoShortcut = true;
+        settings.autoOkShortcut = false;
+        settings.reportFormat = 'detail';
+        if (!settings.shortcutName.trim()) {
+          settings.shortcutName = DEFAULTS.shortcutName;
+          settings.okShortcutName = DEFAULTS.shortcutName;
+        }
+        saveSettings();
+        syncSettingsUI();
+        const url = buildAutomationUrl();
+        const ok = await copyText(url);
+        showToast(ok ? '도착 자동화 추천 설정 적용 및 URL 복사 완료!' : '추천 설정을 적용했습니다. 아래 URL을 복사해 주세요.');
+      });
+
+      // 기록 삭제
+      els.clearHistoryBtn.addEventListener('click', () => {
+        saveHistory([]);
+        renderHistory();
+        showToast('검사 기록을 모두 비웠습니다.');
+      });
+
+      // 화면 미리보기 시뮬레이션
       els.simOkBtn.addEventListener('click', () => {
-        lastFrontErr = null;
-        lastBackErr = null;
-        evaluateResults(3.4, 2.8, { isSimulation: true, allowAuto: false });
+        switchTab('inspect');
+        lenses = [
+          { id: 'front', label: '전면 카메라', sub: '셀피 렌즈', facingMode: 'user', deviceId: null, state: 'done', metrics: { jpegKB: 1.6, luma: 3.4, std: 1.2, edge: 0.8, quadSpread: 2.1, motion: 0.2 }, verdict: null, thumbUrl: null, revealed: false, error: null },
+          { id: 'back', label: '후면 카메라', sub: '기본 광각 렌즈', facingMode: 'environment', deviceId: null, state: 'done', metrics: { jpegKB: 1.8, luma: 4.1, std: 1.5, edge: 1.0, quadSpread: 3.0, motion: 0.3 }, verdict: null, thumbUrl: null, revealed: false, error: null }
+        ];
+        evaluateAll({ isSimulation: true, allowAuto: false, elapsedMs: 620 });
       });
 
       els.simWarnBtn.addEventListener('click', () => {
-        lastFrontErr = null;
-        lastBackErr = null;
-        evaluateResults(4.1, 118.6, { isSimulation: true, allowAuto: false });
+        switchTab('inspect');
+        lenses = [
+          { id: 'front', label: '전면 카메라', sub: '셀피 렌즈', facingMode: 'user', deviceId: null, state: 'done', metrics: { jpegKB: 2.4, luma: 14.2, std: 9.8, edge: 2.1, quadSpread: 31.5, motion: 0.6 }, verdict: null, thumbUrl: null, revealed: false, error: null },
+          { id: 'back', label: '후면 카메라', sub: '기본 광각 렌즈', facingMode: 'environment', deviceId: null, state: 'done', metrics: { jpegKB: 8.9, luma: 124.8, std: 42.3, edge: 18.4, quadSpread: 48.0, motion: 3.1 }, verdict: null, thumbUrl: null, revealed: false, error: null }
+        ];
+        evaluateAll({ isSimulation: true, allowAuto: false, elapsedMs: 680 });
       });
 
-      // Safari 탭 복귀 / 홈 화면 앱 재실행 시 자동 재검사
+      // Safari 복귀 / 홈 화면 재진입 시 자동 재검사
       document.addEventListener('visibilitychange', () => {
         if (document.visibilityState === 'hidden') {
           cancelAutoShortcut(false);
+          if (liveState.active) stopLiveAssist(false);
           return;
         }
         if (
           document.visibilityState === 'visible' &&
+          activeTab === 'inspect' &&
           !isRunning &&
-          !els.settingsBody.classList.contains('open') &&
+          !liveState.active &&
           Date.now() - lastCheckAt > 3000
         ) {
           runCheck();
@@ -1364,12 +3345,15 @@
       });
 
       window.addEventListener('pageshow', (e) => {
-        if (e.persisted && !isRunning) {
+        if (e.persisted && !isRunning && activeTab === 'inspect') {
           runCheck();
         }
       });
 
+      // 초기 렌더링 및 자동 실행
       syncSettingsUI();
+      renderHistory();
+      renderLensCards();
       window.addEventListener('load', () => {
         runCheck();
       });
